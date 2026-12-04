@@ -1,0 +1,941 @@
+{
+  "meta": {
+    "id": "topic_002_sleep_optional",
+    "title": "What If Sleep Became Optional?",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 68.52
+  },
+  "audio": {
+    "voiceoverPath": "assets/audio/topic_002_speech.mp3",
+    "musicVolume": 0.15,
+    "sfxEvents": [
+      {
+        "time": 0,
+        "preset": "tick"
+      },
+      {
+        "time": 9.6,
+        "preset": "boom"
+      },
+      {
+        "time": 21,
+        "preset": "alert"
+      },
+      {
+        "time": 42.5,
+        "preset": "boom"
+      },
+      {
+        "time": 58.86,
+        "preset": "ring_ping"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "01_hook_sleep_optional",
+      "start": 0,
+      "end": 1.64,
+      "template": "TitleHook",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "WHAT IF SLEEP BECAME OPTIONAL?",
+        "color": "#FFBA6B",
+        "y": 420
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1240,
+          "scale": 1.15,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "02_no_sleep_needed",
+      "start": 1.64,
+      "end": 3.68,
+      "template": "EcuReaction",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "ZERO SLEEP NEEDED",
+        "color": "#6CE5FF",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "happy",
+          "mouthMode": "smile",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "03_boss_noticed",
+      "start": 3.68,
+      "end": 5.68,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "YOUR BOSS NOTICED",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 320,
+          "y": 1230,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#FFBA85",
+          "rimSide": "left"
+        },
+        {
+          "id": "boss",
+          "preset": "executive_suit",
+          "x": 740,
+          "y": 1230,
+          "scale": 1.05,
+          "facing": "left",
+          "pose": "point",
+          "expression": "happy",
+          "mouthMode": "smile",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "04_feeling_electric",
+      "start": 5.68,
+      "end": 7.4,
+      "template": "EcuReaction",
+      "environment": "city_night",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "FEELING ELECTRIC",
+        "color": "#6CE5FF",
+        "y": 240
+      },
+      "ripplesAt": [
+        0.1,
+        0.7
+      ],
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "happy",
+          "mouthMode": "smile",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "05_eight_extra_hours",
+      "start": 7.4,
+      "end": 9.6,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "hudConfig": {
+        "type": "StatBar",
+        "header": "GIFTED TIME",
+        "label": "EXTRA HOURS / DAY",
+        "fromPct": 0,
+        "toPct": 100,
+        "barColor": "#6CE5FF",
+        "readout": "+8 HRS"
+      }
+    },
+    {
+      "id": "06_thrill_mutates",
+      "start": 9.6,
+      "end": 12.1,
+      "template": "EcuReaction",
+      "environment": "city_night",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "THE THRILL MUTATES",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "shocked",
+          "mouthMode": "frown",
+          "rimColor": "#E84D3D",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "07_coffee_shops_abandoned",
+      "start": 12.1,
+      "end": 14.5,
+      "template": "SideStage",
+      "environment": "city_night",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "COFFEE SHOPS ABANDONED",
+        "color": "#9EC5E8",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 420,
+          "y": 1240,
+          "scale": 1,
+          "facing": "right",
+          "pose": "walk",
+          "expression": "sad",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "you",
+          "prop": "x",
+          "from": 320,
+          "to": 620,
+          "startOffset": 0,
+          "endOffset": 2.4
+        }
+      ]
+    },
+    {
+      "id": "08_relentless_24h_hum",
+      "start": 14.5,
+      "end": 16.9,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "timeBadge": "24 HOURS",
+      "calloutText": {
+        "text": "RELENTLESS HUM",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "w1",
+          "preset": "protagonist_orange",
+          "x": 300,
+          "y": 1220,
+          "scale": 0.95,
+          "facing": "right",
+          "pose": "sit",
+          "expression": "sad",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        },
+        {
+          "id": "w2",
+          "preset": "office_coworker",
+          "x": 540,
+          "y": 1220,
+          "scale": 0.95,
+          "facing": "right",
+          "pose": "sit",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        },
+        {
+          "id": "w3",
+          "preset": "student_casual",
+          "x": 780,
+          "y": 1220,
+          "scale": 0.95,
+          "facing": "left",
+          "pose": "sit",
+          "expression": "sad",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "09_no_art",
+      "start": 16.9,
+      "end": 19.5,
+      "template": "SideStage",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "NOT TO ENJOY ART",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "hudConfig": {
+        "speechRedundant": true
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1240,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "sad",
+          "mouthMode": "frown",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "10_boss_swallowed_them",
+      "start": 19.5,
+      "end": 21,
+      "template": "EcuReaction",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "THEY SWALLOWED THEM",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "boss",
+          "preset": "executive_suit",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "left",
+          "pose": "idle",
+          "expression": "angry",
+          "mouthMode": "smile",
+          "rimColor": "#E84D3D",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "11_shift_16_hours",
+      "start": 21,
+      "end": 23.64,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "hudConfig": {
+        "type": "StatBar",
+        "header": "STANDARD WORK SHIFT",
+        "label": "DAILY SHIFT",
+        "fromPct": 50,
+        "toPct": 100,
+        "barColor": "#E84D3D",
+        "readout": "16 HOURS"
+      }
+    },
+    {
+      "id": "12_economic_treason",
+      "start": 23.64,
+      "end": 26.14,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "ECONOMIC TREASON",
+        "color": "#E84D3D",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "boss",
+          "preset": "executive_suit",
+          "x": 330,
+          "y": 1220,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "point",
+          "expression": "angry",
+          "mouthMode": "squiggle",
+          "rimColor": "#E84D3D",
+          "rimSide": "left"
+        },
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 750,
+          "y": 1220,
+          "scale": 1,
+          "facing": "left",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "frown",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "13_no_chaos_society",
+      "start": 26.14,
+      "end": 28.36,
+      "template": "WideEstablishing",
+      "environment": "city_night",
+      "particleMode": "stars",
+      "calloutText": {
+        "text": "TWICE AS EFFICIENT",
+        "color": "#6CE5FF",
+        "y": 330
+      }
+    },
+    {
+      "id": "14_twice_as_miserable",
+      "start": 28.36,
+      "end": 30.98,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "TWICE AS MISERABLE",
+        "color": "#E84D3D",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 340,
+          "y": 1230,
+          "scale": 1,
+          "facing": "right",
+          "pose": "sit",
+          "expression": "sad",
+          "mouthMode": "frown",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left",
+          "headTilt": 22
+        },
+        {
+          "id": "coworker",
+          "preset": "office_coworker",
+          "x": 740,
+          "y": 1230,
+          "scale": 1,
+          "facing": "left",
+          "pose": "sit",
+          "expression": "sad",
+          "mouthMode": "frown",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right",
+          "headTilt": 22
+        }
+      ]
+    },
+    {
+      "id": "15_dark_truth_ecu",
+      "start": 30.98,
+      "end": 33.54,
+      "template": "EcuReaction",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "THE DARK TRUTH",
+        "color": "#FFBA6B",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        }
+      ]
+    },
+    {
+      "id": "16_power_washing_cycle",
+      "start": 33.54,
+      "end": 36.36,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "hudConfig": {
+        "type": "CognitiveOverload",
+        "header": "POWER WASHING CYCLE",
+        "subHeader": "BRAIN MAINTENANCE"
+      }
+    },
+    {
+      "id": "17_glial_toxic_waste",
+      "start": 36.36,
+      "end": 39.7,
+      "template": "PovInsert",
+      "environment": "control_room",
+      "particleMode": "none",
+      "timeBadge": "TOXIC WASTE",
+      "povConfig": {
+        "type": "MicroscopeSlide"
+      }
+    },
+    {
+      "id": "18_trash_city",
+      "start": 39.7,
+      "end": 42.5,
+      "template": "WideEstablishing",
+      "environment": "city_night",
+      "particleMode": "dust",
+      "hudConfig": {
+        "vehicle": "city_chaos"
+      },
+      "calloutText": {
+        "text": "TOXIC BUILDUP",
+        "color": "#E84D3D",
+        "y": 340
+      }
+    },
+    {
+      "id": "19_day_30_cracks",
+      "start": 42.5,
+      "end": 44.76,
+      "template": "EcuReaction",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "timeBadge": "DAY 30",
+      "calloutText": {
+        "text": "THE CRACKS SHOW",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "squiggle",
+          "rimColor": "#E84D3D",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "20_waking_micro_dreams",
+      "start": 44.76,
+      "end": 47,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "MICRO-DREAMS",
+        "color": "#6CE5FF",
+        "y": 300
+      },
+      "ripplesAt": [
+        0.2,
+        1.1
+      ],
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1230,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "sit",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "21_deepest_fears_spreadsheets",
+      "start": 47,
+      "end": 50.42,
+      "template": "EcuReaction",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "shakeAt": [
+        0.3
+      ],
+      "hudConfig": {
+        "thoughtCloud": {
+          "text": "FEARS → SPREADSHEETS",
+          "triggerOffset": 0,
+          "x": 540,
+          "y": 570,
+          "color": "#E84D3D"
+        }
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#E84D3D",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "22_strangers_staring_blankly",
+      "start": 50.42,
+      "end": 53.78,
+      "template": "SideStage",
+      "environment": "city_night",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "STARING BLANKLY",
+        "color": "#9EC5E8",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 260,
+          "y": 1240,
+          "scale": 1,
+          "facing": "right",
+          "pose": "walk",
+          "expression": "shocked",
+          "mouthMode": "closed",
+          "rimColor": "#FFBA85",
+          "rimSide": "left"
+        },
+        {
+          "id": "s1",
+          "preset": "student_casual",
+          "x": 580,
+          "y": 1240,
+          "scale": 1,
+          "facing": "left",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        },
+        {
+          "id": "s2",
+          "preset": "woman_yellow",
+          "x": 820,
+          "y": 1240,
+          "scale": 1,
+          "facing": "left",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "23_psychotic_break",
+      "start": 53.78,
+      "end": 56.52,
+      "template": "EcuReaction",
+      "environment": "city_night",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "PSYCHOTIC BREAK",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "ripplesAt": [
+        0.1,
+        0.9
+      ],
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "squiggle",
+          "rimColor": "#E84D3D",
+          "rimSide": "right",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "24_partner_dead_eyes",
+      "start": 56.52,
+      "end": 58.86,
+      "template": "SideStage",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "DEAD EYES",
+        "color": "#6CE5FF",
+        "y": 300
+      },
+      "hudConfig": {
+        "thoughtLink": {
+          "fromX": 340,
+          "fromY": 1170,
+          "toX": 740,
+          "toY": 1170
+        }
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 340,
+          "y": 1240,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        },
+        {
+          "id": "partner",
+          "preset": "partner_purple",
+          "x": 740,
+          "y": 1240,
+          "scale": 1,
+          "facing": "left",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        }
+      ]
+    },
+    {
+      "id": "25_thoughts_of_walls",
+      "start": 58.86,
+      "end": 61.98,
+      "template": "SideStage",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "THOUGHTS OF THE WALLS",
+        "color": "#6CE5FF",
+        "y": 300
+      },
+      "hudConfig": {
+        "wallBounce": true
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 350,
+          "y": 1210,
+          "scale": 0.95,
+          "facing": "right",
+          "pose": "sit",
+          "expression": "terrified",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right",
+          "headTilt": 24
+        },
+        {
+          "id": "partner",
+          "preset": "partner_purple",
+          "x": 730,
+          "y": 1210,
+          "scale": 0.95,
+          "facing": "left",
+          "pose": "sit",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left",
+          "headTilt": 18
+        }
+      ]
+    },
+    {
+      "id": "26_begged_for_unconsciousness",
+      "start": 61.98,
+      "end": 64.5,
+      "template": "EcuReaction",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "BEGGED FOR SLEEP",
+        "color": "#6CE5FF",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "sad",
+          "mouthMode": "frown",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right",
+          "tears": true
+        }
+      ]
+    },
+    {
+      "id": "27_awake_forever",
+      "start": 64.5,
+      "end": 66.8,
+      "template": "EcuReaction",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "calloutText": {
+        "text": "AWAKE FOREVER",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#E84D3D",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "28_outro_choose",
+      "start": 66.8,
+      "end": 68.52,
+      "template": "OutroCard",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "calloutText": {
+        "text": "What would YOU choose?",
+        "color": "#FFFFFF",
+        "y": 320
+      },
+      "characters": [
+        {
+          "id": "c1",
+          "preset": "protagonist_orange",
+          "x": 340,
+          "y": 1580,
+          "scale": 0.9,
+          "facing": "right",
+          "pose": "wave",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        },
+        {
+          "id": "c2",
+          "preset": "partner_purple",
+          "x": 540,
+          "y": 1580,
+          "scale": 0.9,
+          "facing": "left",
+          "pose": "wave",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        },
+        {
+          "id": "c3",
+          "preset": "executive_suit",
+          "x": 740,
+          "y": 1580,
+          "scale": 0.9,
+          "facing": "left",
+          "pose": "wave",
+          "expression": "happy",
+          "mouthMode": "smile",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        }
+      ]
+    }
+  ]
+}

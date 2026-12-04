@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "id": "10_life_on_mars_sample",
+    "title": "What If You Found Alien Life On Mars?",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 170
+  },
+  "audio": {
+    "voiceoverPath": "assets/audio/10_mars_vo.wav",
+    "musicPath": "assets/music/dark_mystery.mp3",
+    "musicVolume": 0.2,
+    "sfxEvents": [
+      { "time": 0.3, "preset": "boom" },
+      { "time": 75.0, "preset": "alert" },
+      { "time": 88.0, "preset": "ring_ping" },
+      { "time": 138.0, "preset": "heartbeat" }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "mars_01_hook",
+      "start": 0.0,
+      "end": 12.0,
+      "template": "TitleHook",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "calloutText": {
+        "text": "WHAT IF YOU FOUND LIFE ON MARS?",
+        "color": "#FFBA6B",
+        "y": 420
+      },
+      "tracks": [
+        { "targetId": "camera", "prop": "scale", "from": 1.0, "to": 1.06, "startOffset": 0, "endOffset": 12.0 }
+      ]
+    },
+    {
+      "id": "mars_02_rover_wide",
+      "start": 12.0,
+      "end": 35.0,
+      "template": "WideEstablishing",
+      "environment": "mars_surface",
+      "particleMode": "dust",
+      "timeBadge": "YEAR 2030",
+      "hudConfig": { "vehicle": "mars_rover" },
+      "characters": [
+        {
+          "id": "astro",
+          "preset": "protagonist_orange",
+          "x": 260,
+          "y": 1310,
+          "scale": 0.48,
+          "facing": "right",
+          "pose": "walk",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "mars_03_microscope",
+      "start": 35.0,
+      "end": 58.0,
+      "template": "PovInsert",
+      "environment": "control_room",
+      "particleMode": "none",
+      "timeBadge": "DAY 1",
+      "povConfig": {
+        "type": "MicroscopeSlide"
+      }
+    },
+    {
+      "id": "mars_04_cavern_dna",
+      "start": 58.0,
+      "end": 75.0,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "timeBadge": "DAY 7",
+      "hudConfig": {
+        "type": "DnaHelix",
+        "header": "UNKNOWN BIO-SIGNATURE",
+        "subHeader": "99.4% NON-TERRESTRIAL"
+      }
+    },
+    {
+      "id": "mars_05_target_earth",
+      "start": 75.0,
+      "end": 88.0,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "timeBadge": "ANOMALY",
+      "hudConfig": {
+        "type": "TargetReticle",
+        "header": "SIGNAL LOCKED",
+        "targetLabel": "TARGET: EARTH"
+      }
+    },
+    {
+      "id": "mars_06_ecu_ripples",
+      "start": 88.0,
+      "end": 108.0,
+      "template": "EcuReaction",
+      "environment": "mars_cavern",
+      "particleMode": "dust",
+      "calloutText": { "text": "IT SPOKE BACK", "color": "#6CE5FF", "y": 240 },
+      "ripplesAt": [0.4, 2.5, 5.0, 8.0],
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1100,
+          "scale": 5.8,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "mars_07_cavern_encounter",
+      "start": 108.0,
+      "end": 135.0,
+      "template": "SideStage",
+      "environment": "mars_cavern",
+      "particleMode": "dust",
+      "timeBadge": "DAY 30",
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 320,
+          "y": 1240,
+          "scale": 1.0,
+          "facing": "right",
+          "pose": "point",
+          "expression": "shocked",
+          "mouthMode": "talk_cadence",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        },
+        {
+          "id": "alien",
+          "preset": "alien_cyan",
+          "x": 760,
+          "y": 1230,
+          "scale": 1.05,
+          "facing": "left",
+          "pose": "idle",
+          "expression": "alien",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        }
+      ]
+    },
+    {
+      "id": "mars_08_two_buttons",
+      "start": 135.0,
+      "end": 166.5,
+      "template": "PovInsert",
+      "environment": "control_room",
+      "particleMode": "none",
+      "timeBadge": "10 SECONDS",
+      "povConfig": {
+        "type": "TwoButtons3D",
+        "leftLabel": "WELCOME",
+        "rightLabel": "CLOSE",
+        "hoverSide": "center"
+      }
+    },
+    {
+      "id": "mars_outro",
+      "start": 166.5,
+      "end": 170.0,
+      "template": "OutroCard",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "characters": [
+        { "id": "c1", "preset": "protagonist_orange", "x": 300, "y": 1580, "scale": 0.9, "facing": "right", "pose": "wave", "expression": "happy", "mouthMode": "smile", "rimColor": "#FFBA85", "rimSide": "right" },
+        { "id": "c2", "preset": "scientist_bun", "x": 460, "y": 1580, "scale": 0.9, "facing": "right", "pose": "wave", "expression": "happy", "mouthMode": "smile", "rimColor": "#FFBA85", "rimSide": "right" },
+        { "id": "c3", "preset": "tech_yellow_cap", "x": 620, "y": 1580, "scale": 0.9, "facing": "left", "pose": "wave", "expression": "happy", "mouthMode": "smile", "rimColor": "#6CE5FF", "rimSide": "left" },
+        { "id": "c4", "preset": "alien_cyan", "x": 780, "y": 1580, "scale": 0.95, "facing": "left", "pose": "wave", "expression": "alien", "mouthMode": "smile", "rimColor": "#6CE5FF", "rimSide": "left" }
+      ]
+    }
+  ]
+}

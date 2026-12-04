@@ -1,0 +1,318 @@
+{
+  "meta": {
+    "id": "01_wwii_1944_sample",
+    "title": "What If You Were Sent To WWII In 1944?",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 168
+  },
+  "audio": {
+    "voiceoverPath": "assets/audio/01_wwii_vo.wav",
+    "musicPath": "assets/music/tense_pulse.mp3",
+    "musicVolume": 0.18,
+    "sfxEvents": [
+      { "time": 0.2, "preset": "boom" },
+      { "time": 13.0, "preset": "tick" },
+      { "time": 42.0, "preset": "boom" },
+      { "time": 115.0, "preset": "alert" },
+      { "time": 146.5, "preset": "heartbeat" }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "wwii_01_hook",
+      "start": 0.0,
+      "end": 3.8,
+      "template": "TitleHook",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "calloutText": {
+        "text": "WHAT IF YOU WERE SENT TO WORLD WAR II IN 1944?",
+        "color": "#FFBA6B",
+        "y": 440
+      },
+      "tracks": [
+        { "targetId": "camera", "prop": "scale", "from": 1.0, "to": 1.06, "startOffset": 0, "endOffset": 3.8 }
+      ]
+    },
+    {
+      "id": "wwii_02_ecu_18",
+      "start": 3.8,
+      "end": 8.5,
+      "template": "EcuReaction",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "calloutText": { "text": "18 YEARS OLD", "color": "#FFBA6B", "y": 240 },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "soldier_olive",
+          "x": 540,
+          "y": 1100,
+          "scale": 5.8,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#9EC5E8",
+          "rimSide": "left"
+        }
+      ]
+    },
+    {
+      "id": "wwii_03_landing_fleet",
+      "start": 8.5,
+      "end": 13.0,
+      "template": "WideEstablishing",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "timeBadge": "ENGLISH CHANNEL",
+      "hudConfig": { "vehicle": "landing_craft" },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "soldier_olive",
+          "x": 310,
+          "y": 1180,
+          "scale": 0.45,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#9EC5E8",
+          "rimSide": "left"
+        },
+        {
+          "id": "tommy",
+          "preset": "tommy_khaki",
+          "x": 360,
+          "y": 1180,
+          "scale": 0.45,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#9EC5E8",
+          "rimSide": "left"
+        }
+      ]
+    },
+    {
+      "id": "wwii_10_watch",
+      "start": 13.0,
+      "end": 22.0,
+      "template": "PovInsert",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "povConfig": {
+        "type": "WristWatch",
+        "topLabel": "JUNE 6, 1944",
+        "subLabel": "6:25 A.M.",
+        "hourAngle": 192.5,
+        "minuteAngle": 150
+      }
+    },
+    {
+      "id": "wwii_15_photo",
+      "start": 22.0,
+      "end": 35.0,
+      "template": "PovInsert",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "timeBadge": "5 MINUTES TO SHORE",
+      "povConfig": {
+        "type": "PhotoHold",
+        "caption": "HOME - 1943"
+      }
+    },
+    {
+      "id": "wwii_20_beach_run",
+      "start": 35.0,
+      "end": 62.0,
+      "template": "SideStage",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "timeBadge": "MINUTE 10",
+      "shakeAt": [7.0, 16.5],
+      "characters": [
+        {
+          "id": "you",
+          "preset": "soldier_olive",
+          "x": 280,
+          "y": 1220,
+          "scale": 1.0,
+          "facing": "right",
+          "pose": "run",
+          "expression": "angry",
+          "mouthMode": "closed",
+          "rimColor": "#9EC5E8",
+          "rimSide": "left"
+        },
+        {
+          "id": "eng",
+          "preset": "engineer_blue",
+          "x": 620,
+          "y": 1220,
+          "scale": 1.0,
+          "facing": "right",
+          "pose": "crawl",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        { "targetId": "you", "prop": "x", "from": 220, "to": 760, "startOffset": 0, "endOffset": 27.0, "ease": "linear" }
+      ]
+    },
+    {
+      "id": "wwii_25_blueprint_obstacles",
+      "start": 62.0,
+      "end": 92.0,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "timeBadge": "HOUR 1",
+      "hudConfig": {
+        "type": "TrajectoryMap",
+        "header": "OMAHA SECTOR OBSTACLE MAP",
+        "subHeader": "MINED HEDGEHOGS & SEAWALL",
+        "fromLabel": "LANDING CRAFT",
+        "toLabel": "SEAWALL COVER",
+        "obstacles": true,
+        "crossedOut": false
+      }
+    },
+    {
+      "id": "wwii_30_rifle_shake",
+      "start": 92.0,
+      "end": 115.0,
+      "template": "PovInsert",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "timeBadge": "HOUR 3",
+      "povConfig": {
+        "type": "RifleShake"
+      }
+    },
+    {
+      "id": "wwii_35_dark_pivot_ecu",
+      "start": 115.0,
+      "end": 132.0,
+      "template": "EcuReaction",
+      "environment": "ocean_night",
+      "particleMode": "rain",
+      "calloutText": { "text": "MAN OVERBOARD", "color": "#E84D3D", "y": 240 },
+      "ripplesAt": [0.5, 2.2, 4.5],
+      "characters": [
+        {
+          "id": "you",
+          "preset": "soldier_olive",
+          "x": 540,
+          "y": 1100,
+          "scale": 5.8,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "wwii_38_casualty_grid",
+      "start": 132.0,
+      "end": 146.5,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "hudConfig": {
+        "type": "CasualtyGrid",
+        "header": "SQUAD SURVIVAL ODDS",
+        "total": 12,
+        "crossedIndices": [0, 1, 3, 5, 6, 8, 10, 11]
+      }
+    },
+    {
+      "id": "wwii_40_preset_tommy_drowning",
+      "start": 146.5,
+      "end": 146.5,
+      "template": "SideStage",
+      "environment": "ocean_night",
+      "particleMode": "bubbles",
+      "characters": [
+        {
+          "id": "tommy_water",
+          "preset": "tommy_khaki",
+          "x": 540,
+          "y": 1240,
+          "scale": 1.3,
+          "facing": "right",
+          "pose": "swim",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left",
+          "lifeRing": true
+        }
+      ]
+    },
+    {
+      "id": "wwii_41_preset_landing_craft_waves",
+      "start": 146.5,
+      "end": 146.5,
+      "template": "SideStage",
+      "environment": "war_beach",
+      "particleMode": "rain",
+      "characters": [
+        {
+          "id": "eng_path",
+          "preset": "engineer_blue",
+          "x": 540,
+          "y": 1240,
+          "scale": 1.3,
+          "facing": "left",
+          "pose": "run",
+          "expression": "angry",
+          "mouthMode": "closed",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "wwii_42_split_countdown",
+      "start": 146.5,
+      "end": 162.0,
+      "template": "SplitDilemma",
+      "environment": "war_beach",
+      "particleMode": "bubbles",
+      "countdownValue": 9,
+      "splitConfig": {
+        "topSceneId": "wwii_40_preset_tommy_drowning",
+        "bottomSceneId": "wwii_41_preset_landing_craft_waves",
+        "topLabel": "RESCUE TOMMY",
+        "bottomLabel": "CLEAR A PATH",
+        "showEcg": true,
+        "digitalTimerStart": 10
+      }
+    },
+    {
+      "id": "wwii_45_outro",
+      "start": 162.0,
+      "end": 168.0,
+      "template": "OutroCard",
+      "environment": "sunset_cemetery",
+      "particleMode": "dust",
+      "characters": [
+        { "id": "c1", "preset": "soldier_olive", "x": 300, "y": 1580, "scale": 0.9, "facing": "right", "pose": "wave", "expression": "happy", "mouthMode": "smile", "rimColor": "#FFBA85", "rimSide": "right" },
+        { "id": "c2", "preset": "tommy_khaki", "x": 540, "y": 1580, "scale": 0.9, "facing": "right", "pose": "wave", "expression": "happy", "mouthMode": "smile", "rimColor": "#FFBA85", "rimSide": "right" },
+        { "id": "c3", "preset": "engineer_blue", "x": 780, "y": 1580, "scale": 0.9, "facing": "left", "pose": "wave", "expression": "happy", "mouthMode": "smile", "rimColor": "#9EC5E8", "rimSide": "left" }
+      ]
+    }
+  ]
+}
