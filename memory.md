@@ -58,3 +58,8 @@ Always read this file before debugging any build, Hyperframes, FFmpeg, or TypeSc
 - **Symptom / Error:** `t2_ecu.png` showed a small gap between the chin (`y = 1290`) and the shoulder Bezier (`C 180 1250, 900 1250` only peaks at `y = 1417`).
 - **Root Cause:** A cubic Bezier's midpoint height is `y_base - 0.75 * (y_base - y_ctrl)`, so `y_ctrl = 1250` only reaches `1417`.
 - **Exact Fix & Rule:** Set `EcuReaction.tsx` shoulder Bezier to `M 140 1920 C 180 1040, 900 1040, 940 1920 Z` (peak `y = 1260` behind chin `y = 1290`) with flush rim arc `M 710 1315 C 835 1410, 910 1620, 940 1920`, and `StickCharacter.tsx` proportions at ~`1:3.6` with capsule torso, bent elbows, L-shoes, and `headTilt`.
+
+### Entry 12 — 2026-12-04 (V4 / Stickadox Reference Rig & Continuous Motion)
+- **Symptom / Error:** Characters looked colored all over (limbs same color as shirt), eyes had pupils in neutral/happy states, and `idle` shots looked static.
+- **Root Cause:** `StickCharacter.tsx` used outfit color for arms/legs, pupils for all expressions, and minimal 2px idle motion.
+- **Exact Fix & Rule:** Match Stickadox reference: black/dark-charcoal limbs & head (`#0D1017` / `#06080D`), colored outfit torso only (hoodie with back hood bump, A-line dress for female/partner presets), pure white dot eyes for neutral/happy, and continuous deterministic gesture/nod/camera push-in motion on every shot.

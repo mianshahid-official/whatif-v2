@@ -54,11 +54,21 @@
           "y": 1240,
           "scale": 1.15,
           "facing": "right",
-          "pose": "idle",
+          "pose": "walk",
           "expression": "shocked",
           "mouthMode": "o_gasp",
           "rimColor": "#6CE5FF",
           "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "you",
+          "prop": "x",
+          "from": 460,
+          "to": 580,
+          "startOffset": 0,
+          "endOffset": 1.64
         }
       ]
     },
@@ -112,7 +122,7 @@
           "facing": "right",
           "pose": "idle",
           "expression": "neutral",
-          "mouthMode": "closed",
+          "mouthMode": "talk_cadence",
           "rimColor": "#FFBA85",
           "rimSide": "left"
         },
@@ -125,9 +135,19 @@
           "facing": "left",
           "pose": "point",
           "expression": "happy",
-          "mouthMode": "smile",
+          "mouthMode": "talk_cadence",
           "rimColor": "#6CE5FF",
           "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "boss",
+          "prop": "x",
+          "from": 790,
+          "to": 710,
+          "startOffset": 0,
+          "endOffset": 2
         }
       ]
     },
@@ -411,12 +431,22 @@
           "y": 1220,
           "scale": 1,
           "facing": "left",
-          "pose": "idle",
+          "pose": "panic",
           "expression": "terrified",
           "mouthMode": "frown",
           "rimColor": "#6CE5FF",
           "rimSide": "right",
           "sweat": true
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "boss",
+          "prop": "x",
+          "from": 300,
+          "to": 370,
+          "startOffset": 0,
+          "endOffset": 2.5
         }
       ]
     },
@@ -694,6 +724,16 @@
           "mouthMode": "closed",
           "rimColor": "#6CE5FF",
           "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "you",
+          "prop": "x",
+          "from": 180,
+          "to": 360,
+          "startOffset": 0,
+          "endOffset": 3.36
         }
       ]
     },

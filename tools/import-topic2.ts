@@ -32,12 +32,15 @@ function buildTopic2Scenes(duration: number): SceneSpec[] {
           y: 1240,
           scale: 1.15,
           facing: 'right',
-          pose: 'idle',
+          pose: 'walk',
           expression: 'shocked',
           mouthMode: 'o_gasp',
           rimColor: '#6CE5FF',
           rimSide: 'right',
         },
+      ],
+      tracks: [
+        { targetId: 'you', prop: 'x', from: 460, to: 580, startOffset: 0, endOffset: 1.64 },
       ],
     },
     {
@@ -82,7 +85,7 @@ function buildTopic2Scenes(duration: number): SceneSpec[] {
           facing: 'right',
           pose: 'idle',
           expression: 'neutral',
-          mouthMode: 'closed',
+          mouthMode: 'talk_cadence',
           rimColor: '#FFBA85',
           rimSide: 'left',
         },
@@ -95,10 +98,13 @@ function buildTopic2Scenes(duration: number): SceneSpec[] {
           facing: 'left',
           pose: 'point',
           expression: 'happy',
-          mouthMode: 'smile',
+          mouthMode: 'talk_cadence',
           rimColor: '#6CE5FF',
           rimSide: 'right',
         },
+      ],
+      tracks: [
+        { targetId: 'boss', prop: 'x', from: 790, to: 710, startOffset: 0, endOffset: 2.0 },
       ],
     },
     {
@@ -341,13 +347,16 @@ function buildTopic2Scenes(duration: number): SceneSpec[] {
           y: 1220,
           scale: 1.0,
           facing: 'left',
-          pose: 'idle',
+          pose: 'panic',
           expression: 'terrified',
           mouthMode: 'frown',
           rimColor: '#6CE5FF',
           rimSide: 'right',
           sweat: true,
         },
+      ],
+      tracks: [
+        { targetId: 'boss', prop: 'x', from: 300, to: 370, startOffset: 0, endOffset: 2.5 },
       ],
     },
     {
@@ -590,6 +599,9 @@ function buildTopic2Scenes(duration: number): SceneSpec[] {
           rimColor: '#6CE5FF',
           rimSide: 'right',
         },
+      ],
+      tracks: [
+        { targetId: 'you', prop: 'x', from: 180, to: 360, startOffset: 0, endOffset: 3.36 },
       ],
     },
     {

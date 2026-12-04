@@ -19,11 +19,15 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
   const r = 250;
   const flip = ch.facing === 'left' ? -1 : 1;
 
+  // Stickadox ECU: subtle head bob/tilt so ECU shots feel alive, pure white dot eyes for neutral/happy
+  const headBobY = Math.sin(localT * 2.8) * 6;
+  const headTilt = Math.sin(localT * 2.0) * 1.8;
+
   const terrorJitterX =
     ch.expression === 'terrified' ? (Math.floor(localT * 15) % 2 === 0 ? 5 : -5) : 0;
 
-  const eyeR = 46;
-  const pupilR = ch.expression === 'shocked' || ch.expression === 'terrified' ? 11 : 15;
+  const isWideEyes = ch.expression === 'shocked' || ch.expression === 'terrified';
+  const eyeR = isWideEyes ? 44 : 26;
   const eyeY = headY - 16;
   const leftEyeX = headX - 66 * flip;
   const rightEyeX = headX + 82 * flip;
@@ -189,110 +193,116 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
         />
       )}
 
-      {/* Large Centered Head (r = 250px at cy = 1040) resting directly on shoulders */}
-      <circle cx={headX} cy={headY} r={r} fill={COLORS.charHeadFill} />
+      {/* Large Centered Head (r = 250px at cy = 1040) with subtle deterministic motion */}
+      <g transform={`translate(0, ${headBobY}) rotate(${headTilt} ${headX} ${headY})`}>
+        <circle cx={headX} cy={headY} r={r} fill="#0D1017" />
 
-      {/* Flush Head Rim-Light Arc (exact r = 250px radius) */}
-      {ch.rimSide === 'right' ? (
-        <path
-          d={`M ${headX + 18} ${headY - r + 1} A ${r} ${r} 0 0 1 ${headX + r - 1} ${headY - 18}`}
-          fill="none"
-          stroke={ch.rimColor}
-          strokeWidth={12}
-          strokeLinecap="round"
-        />
-      ) : (
-        <path
-          d={`M ${headX - 18} ${headY - r + 1} A ${r} ${r} 0 0 0 ${headX - r + 1} ${headY - 18}`}
-          fill="none"
-          stroke={ch.rimColor}
-          strokeWidth={12}
-          strokeLinecap="round"
-        />
-      )}
-
-      {/* WWII Mesh Helmet */}
-      {style.helmet && (
-        <g>
+        {/* Flush Head Rim-Light Arc (exact r = 250px radius) */}
+        {ch.rimSide === 'right' ? (
           <path
-            d={`M ${headX - 265} ${headY - 95} C ${headX - 275} ${headY - 345}, ${
-              headX + 275
-            } ${headY - 345}, ${headX + 265} ${headY - 95} Z`}
-            fill={style.primary}
-            stroke="#0B0E14"
-            strokeWidth={10}
-          />
-          <path
-            d={`M ${headX - 285} ${headY - 95} L ${headX + 285} ${headY - 95}`}
-            stroke={style.far}
-            strokeWidth={20}
+            d={`M ${headX + 18} ${headY - r + 1} A ${r} ${r} 0 0 1 ${headX + r - 1} ${headY - 18}`}
+            fill="none"
+            stroke={ch.rimColor}
+            strokeWidth={12}
             strokeLinecap="round"
           />
-        </g>
-      )}
-
-      {/* Baseball Cap */}
-      {style.capColor && (
-        <g>
+        ) : (
           <path
-            d={`M ${headX - 242} ${headY - 100} C ${headX - 230} ${headY - 310}, ${
-              headX + 230
-            } ${headY - 310}, ${headX + 242} ${headY - 100} Z`}
-            fill={style.capColor}
-          />
-          <path
-            d={`M ${headX + 55 * flip} ${headY - 100} L ${headX + 320 * flip} ${headY - 82}`}
-            stroke={style.capColor}
-            strokeWidth={34}
+            d={`M ${headX - 18} ${headY - r + 1} A ${r} ${r} 0 0 0 ${headX - r + 1} ${headY - 18}`}
+            fill="none"
+            stroke={ch.rimColor}
+            strokeWidth={12}
             strokeLinecap="round"
           />
-        </g>
-      )}
+        )}
 
-      {/* Eyes */}
-      <circle cx={leftEyeX} cy={eyeY} r={eyeR} fill={COLORS.charEyeWhite} />
-      <circle cx={rightEyeX} cy={eyeY} r={eyeR} fill={COLORS.charEyeWhite} />
-      <circle cx={leftEyeX + 6 * flip + terrorJitterX} cy={eyeY} r={pupilR} fill="#0B0E14" />
-      <circle cx={rightEyeX + 6 * flip + terrorJitterX} cy={eyeY} r={pupilR} fill="#0B0E14" />
+        {/* WWII Mesh Helmet */}
+        {style.helmet && (
+          <g>
+            <path
+              d={`M ${headX - 265} ${headY - 95} C ${headX - 275} ${headY - 345}, ${
+                headX + 275
+              } ${headY - 345}, ${headX + 265} ${headY - 95} Z`}
+              fill={style.primary}
+              stroke="#0B0E14"
+              strokeWidth={10}
+            />
+            <path
+              d={`M ${headX - 285} ${headY - 95} L ${headX + 285} ${headY - 95}`}
+              stroke={style.far}
+              strokeWidth={20}
+              strokeLinecap="round"
+            />
+          </g>
+        )}
 
-      {ch.expression === 'sad' && (
-        <>
-          <rect x={leftEyeX - 50} y={eyeY - 56} width={100} height={36} fill={COLORS.charHeadFill} />
-          <rect x={rightEyeX - 50} y={eyeY - 56} width={100} height={36} fill={COLORS.charHeadFill} />
-        </>
-      )}
+        {/* Baseball Cap */}
+        {style.capColor && (
+          <g>
+            <path
+              d={`M ${headX - 242} ${headY - 100} C ${headX - 230} ${headY - 310}, ${
+                headX + 230
+              } ${headY - 310}, ${headX + 242} ${headY - 100} Z`}
+              fill={style.capColor}
+            />
+            <path
+              d={`M ${headX + 55 * flip} ${headY - 100} L ${headX + 320 * flip} ${headY - 82}`}
+              stroke={style.capColor}
+              strokeWidth={34}
+              strokeLinecap="round"
+            />
+          </g>
+        )}
 
-      {style.glasses && (
-        <g stroke="#DDE3EE" strokeWidth={12} fill="none">
-          <rect x={Math.min(leftEyeX, rightEyeX) - 56} y={eyeY - 52} width={112} height={96} rx={20} />
-          <rect x={Math.max(leftEyeX, rightEyeX) - 56} y={eyeY - 52} width={112} height={96} rx={20} />
-          <line x1={headX - 16} y1={eyeY - 10} x2={headX + 16} y2={eyeY - 10} />
-        </g>
-      )}
+        {/* Eyes (Stickadox clean white dots for normal/happy; pupils for shocked/terrified) */}
+        <circle cx={leftEyeX} cy={eyeY} r={eyeR} fill={COLORS.charEyeWhite} />
+        <circle cx={rightEyeX} cy={eyeY} r={eyeR} fill={COLORS.charEyeWhite} />
+        {isWideEyes && (
+          <>
+            <circle cx={leftEyeX + 6 * flip + terrorJitterX} cy={eyeY} r={12} fill="#0B0E14" />
+            <circle cx={rightEyeX + 6 * flip + terrorJitterX} cy={eyeY} r={12} fill="#0B0E14" />
+          </>
+        )}
 
-      {renderEyebrows()}
-      {renderMouth()}
+        {ch.expression === 'sad' && (
+          <>
+            <rect x={leftEyeX - 38} y={eyeY - 40} width={76} height={22} fill="#0D1017" />
+            <rect x={rightEyeX - 38} y={eyeY - 40} width={76} height={22} fill="#0D1017" />
+          </>
+        )}
 
-      {/* Sweat drop */}
-      {ch.sweat && (
-        <path
-          d={`M ${headX + 175} ${headY - 120 + ((localT * 45) % 36)} Q ${headX + 205} ${
-            headY - 68 + ((localT * 45) % 36)
-          } ${headX + 175} ${headY - 48 + ((localT * 45) % 36)} Q ${headX + 145} ${
-            headY - 68 + ((localT * 45) % 36)
-          } ${headX + 175} ${headY - 120 + ((localT * 45) % 36)} Z`}
-          fill="#6CE5FF"
-          opacity={0.92}
-        />
-      )}
+        {style.glasses && (
+          <g stroke="#DDE3EE" strokeWidth={12} fill="none">
+            <rect x={Math.min(leftEyeX, rightEyeX) - 56} y={eyeY - 52} width={112} height={96} rx={20} />
+            <rect x={Math.max(leftEyeX, rightEyeX) - 56} y={eyeY - 52} width={112} height={96} rx={20} />
+            <line x1={headX - 16} y1={eyeY - 10} x2={headX + 16} y2={eyeY - 10} />
+          </g>
+        )}
 
-      {/* Tears */}
-      {ch.tears && (
-        <>
-          <circle cx={leftEyeX} cy={eyeY + 56 + ((localT * 60) % 72)} r={13} fill="#6CE5FF" opacity={0.9} />
-          <circle cx={rightEyeX} cy={eyeY + 56 + ((localT * 60) % 72)} r={13} fill="#6CE5FF" opacity={0.9} />
-        </>
-      )}
+        {renderEyebrows()}
+        {renderMouth()}
+
+        {/* Sweat drop */}
+        {ch.sweat && (
+          <path
+            d={`M ${headX + 175} ${headY - 120 + ((localT * 45) % 36)} Q ${headX + 205} ${
+              headY - 68 + ((localT * 45) % 36)
+            } ${headX + 175} ${headY - 48 + ((localT * 45) % 36)} Q ${headX + 145} ${
+              headY - 68 + ((localT * 45) % 36)
+            } ${headX + 175} ${headY - 120 + ((localT * 45) % 36)} Z`}
+            fill="#6CE5FF"
+            opacity={0.92}
+          />
+        )}
+
+        {/* Tears */}
+        {ch.tears && (
+          <>
+            <circle cx={leftEyeX} cy={eyeY + 56 + ((localT * 60) % 72)} r={13} fill="#6CE5FF" opacity={0.9} />
+            <circle cx={rightEyeX} cy={eyeY + 56 + ((localT * 60) % 72)} r={13} fill="#6CE5FF" opacity={0.9} />
+          </>
+        )}
+      </g>
     </g>
   );
 };

@@ -19,6 +19,7 @@ export interface PresetStyle {
   bun?: boolean;
   capColor?: string;
   ponytail?: boolean;
+  dress?: boolean;
   alienDiamond?: boolean;
   tieColor?: string;
   glasses?: boolean;
@@ -69,6 +70,7 @@ export const PRESET_STYLES: Record<CharacterPreset, PresetStyle> = {
     primary: COLORS.womanYellow,
     far: COLORS.womanYellowFar,
     ponytail: true,
+    dress: true,
   },
   alien_cyan: {
     primary: COLORS.alienBody,
@@ -76,15 +78,17 @@ export const PRESET_STYLES: Record<CharacterPreset, PresetStyle> = {
     alienDiamond: true,
   },
   office_coworker: {
-    primary: '#4B6B8F',
-    far: '#2E445E',
+    primary: '#3B5978',
+    far: '#25394D',
     tieColor: '#C94B3B',
+    capColor: '#36B368',
   },
   teacher_glasses: {
     primary: '#8B495C',
     far: '#592D3A',
     bun: true,
     glasses: true,
+    dress: true,
   },
   student_casual: {
     primary: '#3C7A72',
@@ -92,20 +96,22 @@ export const PRESET_STYLES: Record<CharacterPreset, PresetStyle> = {
     hood: true,
   },
   executive_suit: {
-    primary: '#2A3142',
-    far: '#181D29',
+    primary: '#232A3B',
+    far: '#141824',
     tieColor: '#FFBA6B',
   },
   partner_purple: {
-    primary: '#6E568C',
-    far: '#453459',
-    ponytail: true,
+    primary: '#8E62B8',
+    far: '#5A3B78',
+    bun: true,
+    dress: true,
   },
 };
 
 interface PoseAngles {
   bodyTilt: number;
   bodyBob: number;
+  headNod: number;
   nearArmUpper: number;
   nearArmLower: number;
   farArmUpper: number;
@@ -116,22 +122,26 @@ interface PoseAngles {
   farLegLower: number;
 }
 
-function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
+function getPoseAngles(pose: CharacterPose, localT: number, talking: boolean): PoseAngles {
+  const gesture = talking ? Math.sin(localT * 6.5) * 14 : Math.sin(localT * 2.8) * 5;
+  const nod = talking ? Math.sin(localT * 5.0) * 4 : Math.sin(localT * 2.0) * 2;
+
   switch (pose) {
     case 'walk': {
-      const s = Math.sin(localT * 6.0);
-      const c = Math.cos(localT * 6.0);
+      const s = Math.sin(localT * 6.8);
+      const c = Math.cos(localT * 6.8);
       return {
-        bodyTilt: 4,
-        bodyBob: Math.abs(c) * -4,
-        nearArmUpper: -s * 24,
-        nearArmLower: -14 + Math.max(0, -s) * 14,
-        farArmUpper: s * 24,
-        farArmLower: -14 + Math.max(0, s) * 14,
-        nearLegUpper: s * 28,
-        nearLegLower: Math.max(0, -s) * 24,
-        farLegUpper: -s * 28,
-        farLegLower: Math.max(0, s) * 24,
+        bodyTilt: 5,
+        bodyBob: Math.abs(c) * -5,
+        headNod: nod,
+        nearArmUpper: -s * 28,
+        nearArmLower: -18 + Math.max(0, -s) * 14,
+        farArmUpper: s * 28,
+        farArmLower: -18 + Math.max(0, s) * 14,
+        nearLegUpper: s * 30,
+        nearLegLower: Math.max(0, -s) * 26,
+        farLegUpper: -s * 30,
+        farLegLower: Math.max(0, s) * 26,
       };
     }
     case 'run': {
@@ -140,10 +150,11 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
       return {
         bodyTilt: 14,
         bodyBob: Math.abs(c) * -7,
-        nearArmUpper: -s * 42,
-        nearArmLower: -52,
-        farArmUpper: s * 42,
-        farArmLower: -52,
+        headNod: 4,
+        nearArmUpper: -s * 44,
+        nearArmLower: -54,
+        farArmUpper: s * 44,
+        farArmLower: -54,
         nearLegUpper: s * 45,
         nearLegLower: 18 + Math.max(0, -s) * 38,
         farLegUpper: -s * 45,
@@ -155,6 +166,7 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
       return {
         bodyTilt: 12,
         bodyBob: Math.sin(localT * 2.5) * 6,
+        headNod: 0,
         nearArmUpper: -40 + s * 22,
         nearArmLower: -35,
         farArmUpper: -40 - s * 22,
@@ -166,10 +178,10 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
       };
     }
     case 'float_back': {
-      const bob = Math.sin(localT * 2.0) * 5;
       return {
         bodyTilt: -68,
-        bodyBob: bob,
+        bodyBob: Math.sin(localT * 2.0) * 5,
+        headNod: 0,
         nearArmUpper: -22 + Math.sin(localT * 1.8) * 6,
         nearArmLower: -10,
         farArmUpper: -10,
@@ -185,6 +197,7 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
       return {
         bodyTilt: 68,
         bodyBob: 45,
+        headNod: -10,
         nearArmUpper: -45 + s * 18,
         nearArmLower: -35,
         farArmUpper: -45 - s * 18,
@@ -198,11 +211,12 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
     case 'point': {
       return {
         bodyTilt: 3,
-        bodyBob: Math.sin(localT * 2.0) * 1.5,
-        nearArmUpper: -82,
+        bodyBob: Math.sin(localT * 2.6) * 2.5,
+        headNod: nod,
+        nearArmUpper: -82 + Math.sin(localT * 4) * 5,
         nearArmLower: -8,
-        farArmUpper: -16,
-        farArmLower: -16,
+        farArmUpper: -16 - gesture * 0.4,
+        farArmLower: -18,
         nearLegUpper: -8,
         nearLegLower: 6,
         farLegUpper: 10,
@@ -213,11 +227,12 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
       const w = Math.sin(localT * 7.5) * 18;
       return {
         bodyTilt: 0,
-        bodyBob: Math.sin(localT * 3.5) * 2.5,
-        nearArmUpper: -58,
+        bodyBob: Math.sin(localT * 3.5) * 3,
+        headNod: Math.sin(localT * 3.5) * 3,
+        nearArmUpper: -60,
         nearArmLower: -74 + w,
-        farArmUpper: -16,
-        farArmLower: -14,
+        farArmUpper: -18,
+        farArmLower: -16,
         nearLegUpper: -6,
         nearLegLower: 6,
         farLegUpper: 8,
@@ -225,12 +240,14 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
       };
     }
     case 'sit': {
+      const sway = Math.sin(localT * 2.2) * 3;
       return {
-        bodyTilt: -3,
-        bodyBob: 26,
-        nearArmUpper: 18,
-        nearArmLower: -52,
-        farArmUpper: 10,
+        bodyTilt: -3 + sway * 0.4,
+        bodyBob: 26 + Math.sin(localT * 2.4) * 2,
+        headNod: nod,
+        nearArmUpper: 18 + gesture * 0.5,
+        nearArmLower: -54,
+        farArmUpper: 10 - gesture * 0.4,
         farArmLower: -46,
         nearLegUpper: -86,
         nearLegLower: 88,
@@ -239,14 +256,15 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
       };
     }
     case 'panic': {
-      const jitter = Math.sin(localT * 18) * 6;
+      const jitter = Math.sin(localT * 18) * 8;
       return {
-        bodyTilt: -4,
-        bodyBob: Math.sin(localT * 12) * 2,
-        nearArmUpper: -112 + jitter,
-        nearArmLower: -96,
-        farArmUpper: 112 - jitter,
-        farArmLower: 96,
+        bodyTilt: -4 + Math.sin(localT * 14) * 2.5,
+        bodyBob: Math.sin(localT * 12) * 3.5,
+        headNod: Math.sin(localT * 16) * 4,
+        nearArmUpper: -116 + jitter,
+        nearArmLower: -94,
+        farArmUpper: 116 - jitter,
+        farArmLower: 94,
         nearLegUpper: -8,
         nearLegLower: 8,
         farLegUpper: 10,
@@ -255,14 +273,15 @@ function getPoseAngles(pose: CharacterPose, localT: number): PoseAngles {
     }
     case 'idle':
     default: {
-      const breathe = Math.sin(localT * 2.2) * 2;
+      const breathe = Math.sin(localT * 2.8) * 3;
       return {
-        bodyTilt: 0,
+        bodyTilt: Math.sin(localT * 1.9) * 1.5,
         bodyBob: breathe,
-        nearArmUpper: 18,
-        nearArmLower: -22,
-        farArmUpper: -16,
-        farArmLower: -14,
+        headNod: nod,
+        nearArmUpper: 20 + gesture,
+        nearArmLower: -26 - Math.abs(gesture) * 0.5,
+        farArmUpper: -16 - gesture * 0.6,
+        farArmLower: -18,
         nearLegUpper: -6,
         nearLegLower: 6,
         farLegUpper: 7,
@@ -277,7 +296,6 @@ function degToRad(deg: number): number {
 }
 
 function limbEnd(x: number, y: number, angleDeg: number, len: number): { x: number; y: number } {
-  // 0 deg points straight down (+Y), positive rotates forward (+X), negative rotates backward (-X)
   const rad = degToRad(angleDeg);
   return {
     x: x + Math.sin(rad) * len,
@@ -291,19 +309,18 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
   backgroundOnly = false,
 }) => {
   const style = PRESET_STYLES[placement.preset];
-  const angles = getPoseAngles(placement.pose, localT);
+  const talking = placement.mouthMode === 'talk_cadence';
+  const angles = getPoseAngles(placement.pose, localT, talking);
   const flipX = placement.facing === 'left' ? -1 : 1;
 
-  // Local torso anchor (~1:3.6 head-to-height ratio): shoulder at (0, -24), hip at (0, +52), head center at (0, -72)
+  // Stickadox reference proportions: ~1:3.5 head-to-height, black limbs + colored outfit torso
   const shoulder = { x: 0, y: -24 };
   const hip = { x: 0, y: 52 };
   const headCenter = { x: 0, y: -72 };
   const headRadius = 46;
 
-  // Arm segment lengths (total ~84px)
   const armUpperLen = 42;
   const armLowerLen = 42;
-  // Leg segment lengths (total ~138px -> feet at +190)
   const legUpperLen = 68;
   const legLowerLen = 70;
 
@@ -323,10 +340,10 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
     armLowerLen
   );
 
-  const farKnee = limbEnd(hip.x - 3, hip.y, angles.farLegUpper, legUpperLen);
+  const farKnee = limbEnd(hip.x - 4, hip.y, angles.farLegUpper, legUpperLen);
   const farFoot = limbEnd(farKnee.x, farKnee.y, angles.farLegUpper + angles.farLegLower, legLowerLen);
 
-  const nearKnee = limbEnd(hip.x + 3, hip.y, angles.nearLegUpper, legUpperLen);
+  const nearKnee = limbEnd(hip.x + 4, hip.y, angles.nearLegUpper, legUpperLen);
   const nearFoot = limbEnd(
     nearKnee.x,
     nearKnee.y,
@@ -334,65 +351,62 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
     legLowerLen
   );
 
-  // Terror oscillation every 2 frames at 30fps
   const terrorJitterX =
     placement.expression === 'terrified'
       ? Math.floor(localT * 15) % 2 === 0
-        ? 1
-        : -1
+        ? 1.2
+        : -1.2
       : 0;
 
-  // Rim arc side adjusted when character is flipped
   const rimRight =
     (placement.rimSide === 'right' && flipX === 1) ||
     (placement.rimSide === 'left' && flipX === -1);
 
-  const eyeRadius =
-    placement.expression === 'shocked' || placement.expression === 'terrified' ? 8 : 6.5;
-  const pupilRadius =
-    placement.expression === 'shocked' || placement.expression === 'terrified' ? 1.6 : 2.4;
+  // Stickadox limbs are black/dark charcoal (#0D1017), far limbs slightly darker (#06080D)
+  const nearLimbColor = '#0D1017';
+  const farLimbColor = '#06080D';
 
   const renderMouth = () => {
-    const mY = headCenter.y + 14;
+    const mY = headCenter.y + 16;
     const mode = placement.mouthMode;
     if (mode === 'talk_cadence') {
       const open = Math.floor(localT * 8) % 2 === 0;
       return open ? (
-        <circle cx={4} cy={mY} r={4.5} fill="#FFFFFF" />
+        <circle cx={4} cy={mY} r={4.8} fill="#FFFFFF" />
       ) : (
-        <ellipse cx={4} cy={mY} rx={5} ry={2.5} fill="#FFFFFF" />
+        <ellipse cx={4} cy={mY} rx={5.2} ry={2.6} fill="#FFFFFF" />
       );
     }
     switch (mode) {
       case 'smile':
         return (
           <path
-            d={`M -4 ${mY - 2} Q 4 ${mY + 8} 12 ${mY - 2}`}
+            d={`M -5 ${mY - 2} Q 4 ${mY + 9} 13 ${mY - 2}`}
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth={3}
+            strokeWidth={3.2}
             strokeLinecap="round"
           />
         );
       case 'frown':
         return (
           <path
-            d={`M -4 ${mY + 4} Q 4 ${mY - 5} 12 ${mY + 4}`}
+            d={`M -5 ${mY + 5} Q 4 ${mY - 5} 13 ${mY + 5}`}
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth={3}
+            strokeWidth={3.2}
             strokeLinecap="round"
           />
         );
       case 'o_gasp':
-        return <circle cx={4} cy={mY} r={4.5} fill="#FFFFFF" />;
+        return <circle cx={4} cy={mY} r={5} fill="#FFFFFF" />;
       case 'squiggle':
         return (
           <path
-            d={`M -4 ${mY} Q 0 ${mY - 4} 4 ${mY} T 12 ${mY}`}
+            d={`M -5 ${mY} Q -0.5 ${mY - 4} 4 ${mY} T 13 ${mY}`}
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth={2.8}
+            strokeWidth={3}
             strokeLinecap="round"
           />
         );
@@ -400,12 +414,12 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
       default:
         return (
           <line
-            x1={-2}
+            x1={-3}
             y1={mY}
-            x2={10}
+            x2={11}
             y2={mY}
             stroke="#FFFFFF"
-            strokeWidth={2.8}
+            strokeWidth={3}
             strokeLinecap="round"
           />
         );
@@ -414,14 +428,14 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
 
   const renderEyebrows = () => {
     const exp = placement.expression;
-    if (exp === 'alien') return null;
+    if (exp === 'alien' || exp === 'neutral' || exp === 'happy') return null;
     const baseY = headCenter.y - 16;
-    const yOffset = exp === 'happy' || exp === 'shocked' ? -3 : 0;
+    const yOffset = exp === 'shocked' ? -3 : 0;
     let leftRot = 0;
     let rightRot = 0;
-    if (exp === 'happy' || exp === 'shocked') {
-      leftRot = -8;
-      rightRot = 8;
+    if (exp === 'shocked') {
+      leftRot = -10;
+      rightRot = 10;
     } else if (exp === 'angry') {
       leftRot = 18;
       rightRot = -18;
@@ -432,22 +446,22 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
     return (
       <>
         <rect
-          x={-14.5}
+          x={-15}
           y={baseY + yOffset}
           width={13}
           height={3.2}
           rx={1.6}
           fill="#FFFFFF"
-          transform={`rotate(${leftRot} -8 ${baseY + yOffset + 1.6})`}
+          transform={`rotate(${leftRot} -8.5 ${baseY + yOffset + 1.6})`}
         />
         <rect
-          x={9.5}
+          x={10}
           y={baseY + yOffset}
           width={13}
           height={3.2}
           rx={1.6}
           fill="#FFFFFF"
-          transform={`rotate(${rightRot} 16 ${baseY + yOffset + 1.6})`}
+          transform={`rotate(${rightRot} 16.5 ${baseY + yOffset + 1.6})`}
         />
       </>
     );
@@ -475,7 +489,7 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
       {style.backpack && (
         <rect
           x={-26}
-          y={-8}
+          y={-12}
           width={22}
           height={54}
           rx={7}
@@ -485,13 +499,13 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
         />
       )}
 
-      {/* Far Leg + Shoe & Far Arm + Hand (behind torso) */}
+      {/* Far Leg + Shoe & Far Arm (black/charcoal behind torso) */}
       <path
         d={`M ${hip.x - 4} ${hip.y} L ${farKnee.x} ${farKnee.y} L ${farFoot.x} ${farFoot.y} L ${
-          farFoot.x + 11
+          farFoot.x + 12
         } ${farFoot.y}`}
         fill="none"
-        stroke={style.far}
+        stroke={farLimbColor}
         strokeWidth={11}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -499,24 +513,34 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
       <path
         d={`M ${shoulder.x - 4} ${shoulder.y + 4} L ${farElbow.x} ${farElbow.y} L ${farHand.x} ${farHand.y}`}
         fill="none"
-        stroke={style.far}
+        stroke={farLimbColor}
         strokeWidth={11}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx={farHand.x} cy={farHand.y} r={5} fill={style.far} />
+      <circle cx={farHand.x} cy={farHand.y} r={5} fill={farLimbColor} />
 
-      {/* Clean straight rounded-rectangle / pill torso */}
-      <rect
-        x={-16}
-        y={shoulder.y - 4}
-        width={32}
-        height={hip.y - shoulder.y + 12}
-        rx={14}
-        fill={style.primary}
-      />
+      {/* Torso (Dress A-line or Hoodie/Shirt Capsule) */}
+      {style.dress ? (
+        <polygon
+          points="-14,-26 14,-26 26,64 -26,64"
+          fill={style.primary}
+          stroke={style.primary}
+          strokeWidth={6}
+          strokeLinejoin="round"
+        />
+      ) : (
+        <rect
+          x={-16}
+          y={shoulder.y - 4}
+          width={32}
+          height={hip.y - shoulder.y + 12}
+          rx={14}
+          fill={style.primary}
+        />
+      )}
 
-      {/* Torso Rim Highlight flush on torso edge */}
+      {/* Torso Rim Highlight */}
       <line
         x1={rimRight ? 15 : -15}
         y1={shoulder.y + 4}
@@ -528,12 +552,11 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
         opacity={0.8}
       />
 
-      {/* Hood collar contour */}
+      {/* Hoodie back-of-neck hood bump (Stickadox signature!) */}
       {style.hood && (
         <path
-          d="M -18 -20 Q 0 -6 18 -20 Q 12 -32 -12 -32 Z"
-          fill={style.far}
-          opacity={0.9}
+          d="M -22 -28 Q -30 -14 -14 -10 L 14 -14 Q 12 -28 -22 -28 Z"
+          fill={style.primary}
         />
       )}
 
@@ -553,7 +576,7 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
       {/* Alien glowing chest diamond */}
       {style.alienDiamond && (
         <polygon
-          points="0,4 9,18 0,32 -9,18"
+          points="0,2 9,16 0,30 -9,16"
           fill={COLORS.alienGlow}
           filter={`url(#${filterId})`}
         />
@@ -561,7 +584,7 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
 
       {/* Necktie for office/executive */}
       {style.tieColor && (
-        <polygon points="0,-14 5,6 0,34 -5,6" fill={style.tieColor} opacity={0.95} />
+        <polygon points="0,-16 5,4 0,32 -5,4" fill={style.tieColor} opacity={0.95} />
       )}
 
       {/* Life Ring around waist */}
@@ -572,13 +595,13 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
         </g>
       )}
 
-      {/* Near Leg + Shoe & Near Arm + Hand (in front of torso) */}
+      {/* Near Leg + Shoe & Near Arm (black/charcoal in front of torso) */}
       <path
         d={`M ${hip.x + 4} ${hip.y} L ${nearKnee.x} ${nearKnee.y} L ${nearFoot.x} ${nearFoot.y} L ${
-          nearFoot.x + 12
+          nearFoot.x + 13
         } ${nearFoot.y}`}
         fill="none"
-        stroke={style.primary}
+        stroke={nearLimbColor}
         strokeWidth={11}
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -595,32 +618,36 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
       <path
         d={`M ${shoulder.x + 4} ${shoulder.y + 4} L ${nearElbow.x} ${nearElbow.y} L ${nearHand.x} ${nearHand.y}`}
         fill="none"
-        stroke={style.primary}
+        stroke={nearLimbColor}
         strokeWidth={11}
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx={nearHand.x} cy={nearHand.y} r={5.5} fill={style.primary} />
+      <circle cx={nearHand.x} cy={nearHand.y} r={5.5} fill={nearLimbColor} />
 
-      {/* Head (supports headTilt) */}
-      <g transform={`translate(${headCenter.x}, 0) rotate(${placement.headTilt ?? 0} 0 ${headCenter.y})`}>
+      {/* Head (supports headTilt + nod) */}
+      <g
+        transform={`translate(${headCenter.x}, 0) rotate(${
+          (placement.headTilt ?? 0) + angles.headNod
+        } 0 ${headCenter.y})`}
+      >
         {/* Hair Bun (behind head) */}
-        {style.bun && <circle cx={-20} cy={headCenter.y - 40} r={15} fill="#101218" />}
+        {style.bun && <circle cx={-20} cy={headCenter.y - 42} r={16} fill="#0D1017" />}
 
         {/* Ponytail (behind head) */}
         {style.ponytail && (
           <path
             d={`M -34 ${headCenter.y - 16} Q -56 ${headCenter.y - 4} -50 ${headCenter.y + 28}`}
             fill="none"
-            stroke="#101218"
+            stroke="#0D1017"
             strokeWidth={13}
             strokeLinecap="round"
           />
         )}
 
-        <circle cx={0} cy={headCenter.y} r={headRadius} fill={COLORS.charHeadFill} />
+        <circle cx={0} cy={headCenter.y} r={headRadius} fill="#0D1017" />
 
-        {/* Flush Head Rim Light Arc (exact same r = headRadius) */}
+        {/* Flush Head Rim Light Arc */}
         {rimRight ? (
           <path
             d={`M 4 ${headCenter.y - headRadius} A ${headRadius} ${headRadius} 0 0 1 ${headRadius} ${
@@ -647,13 +674,13 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
         {style.helmet && (
           <g>
             <path
-              d={`M -41 ${headCenter.y - 14} C -42 ${headCenter.y - 52}, 42 ${headCenter.y - 52}, 41 ${headCenter.y - 14} Z`}
+              d={`M -45 ${headCenter.y - 16} C -46 ${headCenter.y - 56}, 46 ${headCenter.y - 56}, 45 ${headCenter.y - 16} Z`}
               fill={style.primary}
               stroke="#0B0E14"
               strokeWidth={2}
             />
             <path
-              d={`M -44 ${headCenter.y - 14} L 44 ${headCenter.y - 14}`}
+              d={`M -48 ${headCenter.y - 16} L 48 ${headCenter.y - 16}`}
               stroke={style.far}
               strokeWidth={4}
               strokeLinecap="round"
@@ -665,11 +692,11 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
         {style.capColor && (
           <g>
             <path
-              d={`M -36 ${headCenter.y - 14} C -34 ${headCenter.y - 46}, 34 ${headCenter.y - 46}, 36 ${headCenter.y - 14} Z`}
+              d={`M -42 ${headCenter.y - 18} C -40 ${headCenter.y - 52}, 40 ${headCenter.y - 52}, 42 ${headCenter.y - 18} Z`}
               fill={style.capColor}
             />
             <path
-              d={`M 10 ${headCenter.y - 14} L 48 ${headCenter.y - 11}`}
+              d={`M 12 ${headCenter.y - 18} L 54 ${headCenter.y - 14}`}
               stroke={style.capColor}
               strokeWidth={6}
               strokeLinecap="round"
@@ -677,11 +704,11 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
           </g>
         )}
 
-        {/* Eyes */}
+        {/* Eyes (Stickadox clean white dots for normal/happy; pupils only for shocked/terrified) */}
         {backgroundOnly ? (
           <>
-            <circle cx={-8} cy={headCenter.y - 3} r={4} fill="#FFFFFF" />
-            <circle cx={16} cy={headCenter.y - 3} r={4} fill="#FFFFFF" />
+            <circle cx={-8} cy={headCenter.y - 3} r={4.5} fill="#FFFFFF" />
+            <circle cx={16} cy={headCenter.y - 3} r={4.5} fill="#FFFFFF" />
           </>
         ) : placement.expression === 'alien' ? (
           <g filter={`url(#${filterId})`}>
@@ -694,28 +721,21 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
               fill={COLORS.alienGlow}
             />
           </g>
+        ) : placement.expression === 'shocked' || placement.expression === 'terrified' ? (
+          <>
+            <circle cx={-8} cy={headCenter.y - 3} r={8} fill="#FFFFFF" />
+            <circle cx={16} cy={headCenter.y - 3} r={8} fill="#FFFFFF" />
+            <circle cx={-7 + terrorJitterX} cy={headCenter.y - 3} r={2.2} fill="#0B0E14" />
+            <circle cx={17 + terrorJitterX} cy={headCenter.y - 3} r={2.2} fill="#0B0E14" />
+          </>
         ) : (
           <>
-            <circle cx={-8} cy={headCenter.y - 3} r={eyeRadius} fill={COLORS.charEyeWhite} />
-            <circle cx={16} cy={headCenter.y - 3} r={eyeRadius} fill={COLORS.charEyeWhite} />
-            <circle cx={-7 + terrorJitterX} cy={headCenter.y - 3} r={pupilRadius} fill="#0B0E14" />
-            <circle cx={17 + terrorJitterX} cy={headCenter.y - 3} r={pupilRadius} fill="#0B0E14" />
+            <circle cx={-8} cy={headCenter.y - 3} r={6.2} fill="#FFFFFF" />
+            <circle cx={16} cy={headCenter.y - 3} r={6.2} fill="#FFFFFF" />
             {placement.expression === 'sad' && (
               <>
-                <rect
-                  x={-16}
-                  y={headCenter.y - 12}
-                  width={16}
-                  height={6}
-                  fill={COLORS.charHeadFill}
-                />
-                <rect
-                  x={8}
-                  y={headCenter.y - 12}
-                  width={16}
-                  height={6}
-                  fill={COLORS.charHeadFill}
-                />
+                <rect x={-16} y={headCenter.y - 11} width={16} height={5} fill="#0D1017" />
+                <rect x={8} y={headCenter.y - 11} width={16} height={5} fill="#0D1017" />
               </>
             )}
           </>
@@ -734,11 +754,11 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
         {/* Sweat Drop */}
         {placement.sweat && (
           <path
-            d={`M 26 ${headCenter.y - 22 + ((localT * 14) % 8)} Q 31 ${
+            d={`M 28 ${headCenter.y - 22 + ((localT * 14) % 8)} Q 33 ${
               headCenter.y - 14 + ((localT * 14) % 8)
-            } 26 ${headCenter.y - 11 + ((localT * 14) % 8)} Q 21 ${
+            } 28 ${headCenter.y - 11 + ((localT * 14) % 8)} Q 23 ${
               headCenter.y - 14 + ((localT * 14) % 8)
-            } 26 ${headCenter.y - 22 + ((localT * 14) % 8)} Z`}
+            } 28 ${headCenter.y - 22 + ((localT * 14) % 8)} Z`}
             fill="#6CE5FF"
             opacity={0.9}
           />
@@ -747,18 +767,8 @@ export const StickCharacter: React.FC<StickCharacterProps> = ({
         {/* Tears */}
         {placement.tears && (
           <>
-            <circle
-              cx={-8}
-              cy={headCenter.y + 6 + ((localT * 18) % 14)}
-              r={2.8}
-              fill="#6CE5FF"
-            />
-            <circle
-              cx={16}
-              cy={headCenter.y + 6 + ((localT * 18) % 14)}
-              r={2.8}
-              fill="#6CE5FF"
-            />
+            <circle cx={-8} cy={headCenter.y + 6 + ((localT * 18) % 14)} r={2.8} fill="#6CE5FF" />
+            <circle cx={16} cy={headCenter.y + 6 + ((localT * 18) % 14)} r={2.8} fill="#6CE5FF" />
           </>
         )}
       </g>

@@ -13,7 +13,10 @@ interface TemplateProps {
 }
 
 export const SideStage: React.FC<TemplateProps> = ({ scene, localT }) => {
+  const duration = Math.max(0.1, scene.end - scene.start);
   const cam = evalTargetTracks(scene.tracks, 'camera', localT, { scale: 1.0, x: 0, y: 0 });
+  const hasCamScale = scene.tracks?.some((t) => t.targetId === 'camera' && t.prop === 'scale');
+  const camScale = hasCamScale ? cam.scale : 1.0 + 0.04 * (localT / duration);
 
   return (
     <div style={{ position: 'relative', width: STAGE.width, height: STAGE.height, overflow: 'hidden' }}>
@@ -21,7 +24,7 @@ export const SideStage: React.FC<TemplateProps> = ({ scene, localT }) => {
         style={{
           position: 'absolute',
           inset: 0,
-          transform: `translate(${cam.x}px, ${cam.y}px) scale(${cam.scale})`,
+          transform: `translate(${cam.x}px, ${cam.y}px) scale(${camScale})`,
           transformOrigin: 'center center',
         }}
       >
