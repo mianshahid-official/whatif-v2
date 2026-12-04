@@ -2,7 +2,7 @@ import React from 'react';
 import { EnvironmentLayer } from '../backgrounds/EnvironmentLayer';
 import { ParticlesLayer } from '../backgrounds/ParticlesLayer';
 import { RippleRings } from '../effects/RippleRings';
-import { evalTargetTracks } from '../math';
+import { applyEase, clamp, evalTargetTracks } from '../math';
 import { PRESET_STYLES } from '../rig/StickCharacter';
 import { COLORS, FONTS, STAGE } from '../tokens';
 import type { CharacterPlacement, SceneSpec } from '../types';
@@ -16,63 +16,62 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
   const style = PRESET_STYLES[ch.preset];
   const headX = 540;
   const headY = 1040;
-  const r = 250;
+  const r = 240;
   const flip = ch.facing === 'left' ? -1 : 1;
 
-  // Stickadox ECU: subtle head bob/tilt so ECU shots feel alive, pure white dot eyes for neutral/happy
-  const headBobY = Math.sin(localT * 2.8) * 6;
-  const headTilt = Math.sin(localT * 2.0) * 1.8;
+  const headBobY = Math.sin(localT * 2.8) * 5;
+  const headTilt = Math.sin(localT * 2.0) * 1.6;
 
   const terrorJitterX =
     ch.expression === 'terrified' ? (Math.floor(localT * 15) % 2 === 0 ? 5 : -5) : 0;
 
   const isWideEyes = ch.expression === 'shocked' || ch.expression === 'terrified';
-  const eyeR = isWideEyes ? 44 : 26;
-  const eyeY = headY - 16;
+  const eyeR = isWideEyes ? 40 : 32;
+  const eyeY = headY - 12;
   const leftEyeX = headX - 66 * flip;
-  const rightEyeX = headX + 82 * flip;
+  const rightEyeX = headX + 78 * flip;
 
   const renderMouth = () => {
-    const mX = headX + 10 * flip;
-    const mY = headY + 90;
+    const mX = headX + 8 * flip;
+    const mY = headY + 86;
     if (ch.mouthMode === 'talk_cadence') {
       const open = Math.floor(localT * 8) % 2 === 0;
       return open ? (
-        <circle cx={mX} cy={mY} r={24} fill="#FFFFFF" />
+        <circle cx={mX} cy={mY} r={22} fill="#FFFFFF" />
       ) : (
-        <ellipse cx={mX} cy={mY} rx={28} ry={13} fill="#FFFFFF" />
+        <ellipse cx={mX} cy={mY} rx={26} ry={12} fill="#FFFFFF" />
       );
     }
     switch (ch.mouthMode) {
       case 'smile':
         return (
           <path
-            d={`M ${mX - 46} ${mY - 10} Q ${mX} ${mY + 44} ${mX + 46} ${mY - 10}`}
+            d={`M ${mX - 42} ${mY - 10} Q ${mX} ${mY + 42} ${mX + 42} ${mY - 10}`}
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth={15}
+            strokeWidth={14}
             strokeLinecap="round"
           />
         );
       case 'frown':
         return (
           <path
-            d={`M ${mX - 46} ${mY + 22} Q ${mX} ${mY - 24} ${mX + 46} ${mY + 22}`}
+            d={`M ${mX - 42} ${mY + 22} Q ${mX} ${mY - 22} ${mX + 42} ${mY + 22}`}
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth={15}
+            strokeWidth={14}
             strokeLinecap="round"
           />
         );
       case 'o_gasp':
-        return <circle cx={mX} cy={mY} r={26} fill="#FFFFFF" />;
+        return <circle cx={mX} cy={mY} r={25} fill="#FFFFFF" />;
       case 'squiggle':
         return (
           <path
-            d={`M ${mX - 46} ${mY} Q ${mX - 22} ${mY - 22} ${mX} ${mY} T ${mX + 46} ${mY}`}
+            d={`M ${mX - 44} ${mY} Q ${mX - 22} ${mY - 20} ${mX} ${mY} T ${mX + 44} ${mY}`}
             fill="none"
             stroke="#FFFFFF"
-            strokeWidth={14}
+            strokeWidth={13}
             strokeLinecap="round"
           />
         );
@@ -80,12 +79,12 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
       default:
         return (
           <line
-            x1={mX - 36}
+            x1={mX - 34}
             y1={mY}
-            x2={mX + 36}
+            x2={mX + 34}
             y2={mY}
             stroke="#FFFFFF"
-            strokeWidth={14}
+            strokeWidth={13}
             strokeLinecap="round"
           />
         );
@@ -93,14 +92,17 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
   };
 
   const renderEyebrows = () => {
-    if (ch.expression === 'alien') return null;
-    const baseY = eyeY - 76;
-    const yOff = ch.expression === 'happy' || ch.expression === 'shocked' ? -14 : 0;
+    // Only render subtle curved eyebrows for angry, sad, shocked, terrified (no thick blocks on neutral/happy)
+    if (ch.expression === 'alien' || ch.expression === 'neutral' || ch.expression === 'happy') {
+      return null;
+    }
+    const baseY = eyeY - 64;
+    const yOff = ch.expression === 'shocked' ? -12 : 0;
     let lRot = 0;
     let rRot = 0;
-    if (ch.expression === 'happy' || ch.expression === 'shocked') {
-      lRot = -8;
-      rRot = 8;
+    if (ch.expression === 'shocked') {
+      lRot = -10;
+      rRot = 10;
     } else if (ch.expression === 'angry') {
       lRot = 18;
       rRot = -18;
@@ -113,22 +115,22 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
     return (
       <>
         <rect
-          x={minEyeX - 42}
+          x={minEyeX - 34}
           y={baseY + yOff}
-          width={84}
-          height={18}
-          rx={9}
+          width={68}
+          height={11}
+          rx={5.5}
           fill="#FFFFFF"
-          transform={`rotate(${lRot} ${minEyeX} ${baseY + yOff + 9})`}
+          transform={`rotate(${lRot} ${minEyeX} ${baseY + yOff + 5.5})`}
         />
         <rect
-          x={maxEyeX - 42}
+          x={maxEyeX - 34}
           y={baseY + yOff}
-          width={84}
-          height={18}
-          rx={9}
+          width={68}
+          height={11}
+          rx={5.5}
           fill="#FFFFFF"
-          transform={`rotate(${rRot} ${maxEyeX} ${baseY + yOff + 9})`}
+          transform={`rotate(${rRot} ${maxEyeX} ${baseY + yOff + 5.5})`}
         />
       </>
     );
@@ -136,40 +138,36 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
 
   return (
     <g>
-      {/* Rounded shoulder torso curving smoothly up BEHIND the lower chin (peak y ≈ 1260) */}
-      <path
-        d="M 140 1920 C 180 1040, 900 1040, 940 1920 Z"
-        fill={style.primary}
-      />
+      {/* Wide rounded shoulders (peak behind chin) */}
+      <path d="M 140 1920 C 180 1200, 900 1200, 940 1920 Z" fill={style.primary} />
 
-      {/* Flush Shoulder Rim Highlight tracing the exact shoulder edge */}
+      {/* Subtle 90px dark neck/chin shadow bridge */}
+      <rect x={495} y={1240} width={90} height={85} rx={32} fill="#090B10" opacity={0.85} />
+
+      {/* Sleek 7px Shoulder Rim Highlight */}
       {ch.rimSide === 'right' ? (
         <path
-          d="M 710 1315 C 835 1410, 910 1620, 940 1920"
+          d="M 675 1355 C 825 1435, 908 1625, 940 1920"
           fill="none"
           stroke={ch.rimColor}
-          strokeWidth={10}
+          strokeWidth={7}
           strokeLinecap="round"
           opacity={0.85}
         />
       ) : (
         <path
-          d="M 370 1315 C 245 1410, 170 1620, 140 1920"
+          d="M 405 1355 C 255 1435, 172 1625, 140 1920"
           fill="none"
           stroke={ch.rimColor}
-          strokeWidth={10}
+          strokeWidth={7}
           strokeLinecap="round"
           opacity={0.85}
         />
       )}
 
-      {/* Clean hoodie collar / neck seam flush against chin */}
+      {/* Clean hoodie collar / neck seam */}
       {style.hood && (
-        <path
-          d="M 390 1275 Q 540 1385 690 1275 Q 640 1235 440 1235 Z"
-          fill={style.far}
-          opacity={0.92}
-        />
+        <path d="M 405 1295 Q 540 1385 675 1295 Q 630 1255 450 1255 Z" fill={style.far} opacity={0.9} />
       )}
 
       {/* Necktie for office/executive bust */}
@@ -178,40 +176,40 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
       )}
 
       {/* Hair bun behind head */}
-      {style.bun && <circle cx={headX - 135 * flip} cy={headY - 228} r={82} fill="#101218" />}
+      {style.bun && <circle cx={headX - 130 * flip} cy={headY - 218} r={78} fill="#0D1017" />}
 
       {/* Ponytail behind head */}
       {style.ponytail && (
         <path
-          d={`M ${headX - 185 * flip} ${headY - 70} Q ${headX - 310 * flip} ${headY + 25} ${
-            headX - 280 * flip
-          } ${headY + 210}`}
+          d={`M ${headX - 180 * flip} ${headY - 70} Q ${headX - 300 * flip} ${headY + 25} ${
+            headX - 270 * flip
+          } ${headY + 200}`}
           fill="none"
-          stroke="#101218"
-          strokeWidth={70}
+          stroke="#0D1017"
+          strokeWidth={66}
           strokeLinecap="round"
         />
       )}
 
-      {/* Large Centered Head (r = 250px at cy = 1040) with subtle deterministic motion */}
+      {/* Large Centered Head (r = 240px at cy = 1040) */}
       <g transform={`translate(0, ${headBobY}) rotate(${headTilt} ${headX} ${headY})`}>
         <circle cx={headX} cy={headY} r={r} fill="#0D1017" />
 
-        {/* Flush Head Rim-Light Arc (exact r = 250px radius) */}
+        {/* Sleek 7px Head Rim-Light Arc */}
         {ch.rimSide === 'right' ? (
           <path
-            d={`M ${headX + 18} ${headY - r + 1} A ${r} ${r} 0 0 1 ${headX + r - 1} ${headY - 18}`}
+            d={`M ${headX + 16} ${headY - r} A ${r} ${r} 0 0 1 ${headX + r} ${headY - 16}`}
             fill="none"
             stroke={ch.rimColor}
-            strokeWidth={12}
+            strokeWidth={7}
             strokeLinecap="round"
           />
         ) : (
           <path
-            d={`M ${headX - 18} ${headY - r + 1} A ${r} ${r} 0 0 0 ${headX - r + 1} ${headY - 18}`}
+            d={`M ${headX - 16} ${headY - r} A ${r} ${r} 0 0 0 ${headX - r} ${headY - 16}`}
             fill="none"
             stroke={ch.rimColor}
-            strokeWidth={12}
+            strokeWidth={7}
             strokeLinecap="round"
           />
         )}
@@ -220,17 +218,17 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
         {style.helmet && (
           <g>
             <path
-              d={`M ${headX - 265} ${headY - 95} C ${headX - 275} ${headY - 345}, ${
-                headX + 275
-              } ${headY - 345}, ${headX + 265} ${headY - 95} Z`}
+              d={`M ${headX - 255} ${headY - 92} C ${headX - 265} ${headY - 335}, ${
+                headX + 265
+              } ${headY - 335}, ${headX + 255} ${headY - 92} Z`}
               fill={style.primary}
               stroke="#0B0E14"
-              strokeWidth={10}
+              strokeWidth={9}
             />
             <path
-              d={`M ${headX - 285} ${headY - 95} L ${headX + 285} ${headY - 95}`}
+              d={`M ${headX - 275} ${headY - 92} L ${headX + 275} ${headY - 92}`}
               stroke={style.far}
-              strokeWidth={20}
+              strokeWidth={18}
               strokeLinecap="round"
             />
           </g>
@@ -240,27 +238,27 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
         {style.capColor && (
           <g>
             <path
-              d={`M ${headX - 242} ${headY - 100} C ${headX - 230} ${headY - 310}, ${
-                headX + 230
-              } ${headY - 310}, ${headX + 242} ${headY - 100} Z`}
+              d={`M ${headX - 234} ${headY - 96} C ${headX - 222} ${headY - 298}, ${
+                headX + 222
+              } ${headY - 298}, ${headX + 234} ${headY - 96} Z`}
               fill={style.capColor}
             />
             <path
-              d={`M ${headX + 55 * flip} ${headY - 100} L ${headX + 320 * flip} ${headY - 82}`}
+              d={`M ${headX + 52 * flip} ${headY - 96} L ${headX + 305 * flip} ${headY - 78}`}
               stroke={style.capColor}
-              strokeWidth={34}
+              strokeWidth={32}
               strokeLinecap="round"
             />
           </g>
         )}
 
-        {/* Eyes (Stickadox clean white dots for normal/happy; pupils for shocked/terrified) */}
+        {/* Pure solid white eyes for neutral/happy/sad/angry; pupils ONLY for shocked/terrified */}
         <circle cx={leftEyeX} cy={eyeY} r={eyeR} fill={COLORS.charEyeWhite} />
         <circle cx={rightEyeX} cy={eyeY} r={eyeR} fill={COLORS.charEyeWhite} />
         {isWideEyes && (
           <>
-            <circle cx={leftEyeX + 6 * flip + terrorJitterX} cy={eyeY} r={12} fill="#0B0E14" />
-            <circle cx={rightEyeX + 6 * flip + terrorJitterX} cy={eyeY} r={12} fill="#0B0E14" />
+            <circle cx={leftEyeX + 5 * flip + terrorJitterX} cy={eyeY} r={11} fill="#0B0E14" />
+            <circle cx={rightEyeX + 5 * flip + terrorJitterX} cy={eyeY} r={11} fill="#0B0E14" />
           </>
         )}
 
@@ -272,34 +270,32 @@ const BustCharacter: React.FC<{ ch: CharacterPlacement; localT: number }> = ({ c
         )}
 
         {style.glasses && (
-          <g stroke="#DDE3EE" strokeWidth={12} fill="none">
-            <rect x={Math.min(leftEyeX, rightEyeX) - 56} y={eyeY - 52} width={112} height={96} rx={20} />
-            <rect x={Math.max(leftEyeX, rightEyeX) - 56} y={eyeY - 52} width={112} height={96} rx={20} />
-            <line x1={headX - 16} y1={eyeY - 10} x2={headX + 16} y2={eyeY - 10} />
+          <g stroke="#DDE3EE" strokeWidth={11} fill="none">
+            <rect x={Math.min(leftEyeX, rightEyeX) - 54} y={eyeY - 50} width={108} height={92} rx={18} />
+            <rect x={Math.max(leftEyeX, rightEyeX) - 54} y={eyeY - 50} width={108} height={92} rx={18} />
+            <line x1={headX - 15} y1={eyeY - 10} x2={headX + 15} y2={eyeY - 10} />
           </g>
         )}
 
         {renderEyebrows()}
         {renderMouth()}
 
-        {/* Sweat drop */}
         {ch.sweat && (
           <path
-            d={`M ${headX + 175} ${headY - 120 + ((localT * 45) % 36)} Q ${headX + 205} ${
-              headY - 68 + ((localT * 45) % 36)
-            } ${headX + 175} ${headY - 48 + ((localT * 45) % 36)} Q ${headX + 145} ${
-              headY - 68 + ((localT * 45) % 36)
-            } ${headX + 175} ${headY - 120 + ((localT * 45) % 36)} Z`}
+            d={`M ${headX + 170} ${headY - 115 + ((localT * 45) % 36)} Q ${headX + 200} ${
+              headY - 65 + ((localT * 45) % 36)
+            } ${headX + 170} ${headY - 45 + ((localT * 45) % 36)} Q ${headX + 140} ${
+              headY - 65 + ((localT * 45) % 36)
+            } ${headX + 170} ${headY - 115 + ((localT * 45) % 36)} Z`}
             fill="#6CE5FF"
             opacity={0.92}
           />
         )}
 
-        {/* Tears */}
         {ch.tears && (
           <>
-            <circle cx={leftEyeX} cy={eyeY + 56 + ((localT * 60) % 72)} r={13} fill="#6CE5FF" opacity={0.9} />
-            <circle cx={rightEyeX} cy={eyeY + 56 + ((localT * 60) % 72)} r={13} fill="#6CE5FF" opacity={0.9} />
+            <circle cx={leftEyeX} cy={eyeY + 54 + ((localT * 60) % 72)} r={12} fill="#6CE5FF" opacity={0.9} />
+            <circle cx={rightEyeX} cy={eyeY + 54 + ((localT * 60) % 72)} r={12} fill="#6CE5FF" opacity={0.9} />
           </>
         )}
       </g>
@@ -313,6 +309,10 @@ export const EcuReaction: React.FC<TemplateProps> = ({ scene, localT }) => {
   const pushScale = scene.tracks?.some((t) => t.targetId === 'camera' && t.prop === 'scale')
     ? cam.scale
     : 1.0 + 0.04 * (localT / duration);
+
+  const popP = applyEase(clamp(localT / 0.25, 0, 1), 'backOut');
+  const popScale = 0.78 + 0.22 * popP;
+  const popOpacity = clamp(localT / 0.2, 0, 1);
 
   const tc = scene.hudConfig?.thoughtCloud as
     | { text: string; triggerOffset?: number; x?: number; y?: number; color?: string }
@@ -342,7 +342,10 @@ export const EcuReaction: React.FC<TemplateProps> = ({ scene, localT }) => {
           ))}
 
           {tc && localT >= (tc.triggerOffset ?? 0) && (
-            <g transform={`translate(${tc.x ?? 540}, ${tc.y ?? 570})`}>
+            <g
+              transform={`translate(${tc.x ?? 540}, ${tc.y ?? 570}) scale(${popScale})`}
+              opacity={popOpacity}
+            >
               <rect
                 x={-230}
                 y={-64}
@@ -381,6 +384,8 @@ export const EcuReaction: React.FC<TemplateProps> = ({ scene, localT }) => {
             left: 64,
             right: 64,
             top: scene.calloutText.y,
+            transform: `scale(${popScale})`,
+            opacity: popOpacity,
             textAlign: 'center',
             fontFamily: FONTS.display,
             fontWeight: 900,

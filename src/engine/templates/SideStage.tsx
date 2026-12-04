@@ -2,7 +2,7 @@ import React from 'react';
 import { EnvironmentLayer } from '../backgrounds/EnvironmentLayer';
 import { ParticlesLayer } from '../backgrounds/ParticlesLayer';
 import { RippleRings } from '../effects/RippleRings';
-import { evalTargetTracks } from '../math';
+import { applyEase, clamp, evalTargetTracks } from '../math';
 import { StickCharacter } from '../rig/StickCharacter';
 import { COLORS, FONTS, STAGE } from '../tokens';
 import type { SceneSpec } from '../types';
@@ -236,27 +236,34 @@ export const SideStage: React.FC<TemplateProps> = ({ scene, localT }) => {
 
       <ParticlesLayer mode={scene.particleMode} localT={localT} />
 
-      {scene.calloutText && (
-        <div
-          style={{
-            position: 'absolute',
-            left: 64,
-            right: 64,
-            top: scene.calloutText.y,
-            textAlign: 'center',
-            fontFamily: FONTS.display,
-            fontWeight: 900,
-            fontSize: 56,
-            letterSpacing: '2px',
-            textTransform: 'uppercase',
-            color: scene.calloutText.color,
-            textShadow: '0 4px 18px rgba(0,0,0,0.8)',
-            zIndex: 75,
-          }}
-        >
-          {scene.calloutText.text}
-        </div>
-      )}
+      {scene.calloutText && (() => {
+        const popP = applyEase(clamp(localT / 0.25, 0, 1), 'backOut');
+        const popScale = 0.78 + 0.22 * popP;
+        const popOpacity = clamp(localT / 0.2, 0, 1);
+        return (
+          <div
+            style={{
+              position: 'absolute',
+              left: 64,
+              right: 64,
+              top: scene.calloutText.y,
+              transform: `scale(${popScale})`,
+              opacity: popOpacity,
+              textAlign: 'center',
+              fontFamily: FONTS.display,
+              fontWeight: 900,
+              fontSize: 56,
+              letterSpacing: '2px',
+              textTransform: 'uppercase',
+              color: scene.calloutText.color,
+              textShadow: '0 4px 18px rgba(0,0,0,0.8)',
+              zIndex: 75,
+            }}
+          >
+            {scene.calloutText.text}
+          </div>
+        );
+      })()}
     </div>
   );
 };

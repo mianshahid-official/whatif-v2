@@ -1,7 +1,7 @@
 import React from 'react';
 import { EnvironmentLayer } from '../backgrounds/EnvironmentLayer';
 import { ParticlesLayer } from '../backgrounds/ParticlesLayer';
-import { evalTargetTracks } from '../math';
+import { applyEase, clamp, evalTargetTracks } from '../math';
 import { StickCharacter } from '../rig/StickCharacter';
 import { COLORS, FONTS, STAGE } from '../tokens';
 import type { SceneSpec } from '../types';
@@ -18,8 +18,9 @@ export const TitleHook: React.FC<TemplateProps> = ({ scene, localT }) => {
     ? cam.scale
     : 1.0 + 0.06 * (localT / duration);
 
-  const titleOpacity = Math.min(1, localT / 0.35);
-  const titleScale = 0.92 + 0.08 * Math.min(1, localT / 0.4);
+  const popP = applyEase(clamp(localT / 0.25, 0, 1), 'backOut');
+  const titleOpacity = clamp(localT / 0.2, 0, 1);
+  const titleScale = 0.78 + 0.22 * popP;
 
   return (
     <div style={{ position: 'relative', width: STAGE.width, height: STAGE.height, overflow: 'hidden' }}>

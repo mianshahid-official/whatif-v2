@@ -427,6 +427,79 @@ export const EnvironmentLayer: React.FC<EnvironmentLayerProps> = ({
             <rect y={1450} width={STAGE.width} height={470} fill="#070A12" />
           </>
         );
+
+      case 'cafe_abandoned':
+        return (
+          <>
+            <rect width={STAGE.width} height={1450} fill="#0D121F" />
+            {/* Dark cafe storefront window & striped awning */}
+            <rect x={110} y={420} width={860} height={820} rx={10} fill="#080B14" stroke="#222E47" strokeWidth={8} />
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+              <rect
+                key={i}
+                x={90 + i * 112}
+                y={360}
+                width={112}
+                height={76}
+                fill={i % 2 === 0 ? '#6E2B26' : '#1E273B'}
+              />
+            ))}
+            {/* Unlit hanging pendant lamps */}
+            <line x1={320} y1={436} x2={320} y2={620} stroke="#2B364E" strokeWidth={4} />
+            <polygon points="280,660 360,660 340,620 300,620" fill="#232D42" />
+            <line x1={760} y1={436} x2={760} y2={620} stroke="#2B364E" strokeWidth={4} />
+            <polygon points="720,660 800,660 780,620 740,620" fill="#232D42" />
+            {/* Glowing red CLOSED sign */}
+            <rect x={420} y={700} width={240} height={74} rx={10} fill="#180A0C" stroke={COLORS.hudRed} strokeWidth={4} />
+            <text x={540} y={750} textAnchor="middle" fill={COLORS.hudRed} fontWeight={900} fontSize={36} letterSpacing={3}>
+              CLOSED
+            </text>
+            {/* Empty cafe table & 2 chairs */}
+            <rect x={440} y={1240} width={200} height={16} rx={4} fill="#2B354B" />
+            <rect x={532} y={1256} width={16} height={194} fill="#1E273B" />
+            <rect y={1450} width={STAGE.width} height={470} fill="#070A12" />
+          </>
+        );
+
+      case 'home_table':
+        return (
+          <>
+            {/* Moody kitchen/dining room wall */}
+            <rect width={STAGE.width} height={1450} fill="#121726" />
+            {/* Framed wall art */}
+            <rect x={160} y={480} width={150} height={190} rx={4} fill="#1B2438" stroke="#364463" strokeWidth={6} />
+            <rect x={770} y={520} width={140} height={140} rx={4} fill="#1B2438" stroke="#364463" strokeWidth={6} />
+            {/* Warm pendant lamp + soft downward light cone */}
+            <line x1={540} y1={0} x2={540} y2={420} stroke="#2E3B56" strokeWidth={6} />
+            <polygon points="460,490 620,490 580,420 500,420" fill="#3B4968" />
+            <polygon points="460,490 620,490 920,1450 160,1450" fill="rgba(255, 198, 130, 0.08)" />
+            {/* Dining table & 2 chairs */}
+            <rect x={300} y={1240} width={480} height={20} rx={6} fill="#46372C" />
+            <rect x={340} y={1260} width={16} height={190} fill="#2B221B" />
+            <rect x={724} y={1260} width={16} height={190} fill="#2B221B" />
+            <rect y={1450} width={STAGE.width} height={470} fill="#080B14" />
+          </>
+        );
+
+      case 'office_desk':
+        return (
+          <>
+            <rect width={STAGE.width} height={1450} fill="#0E1422" />
+            {/* Harsh overhead fluorescent light cone */}
+            <rect x={300} y={140} width={480} height={20} rx={10} fill="#D5E8FF" opacity={0.75} />
+            <polygon points="300,160 780,160 960,1450 120,1450" fill="rgba(108, 229, 255, 0.05)" />
+            {/* Office desk */}
+            <rect x={220} y={1260} width={640} height={22} rx={6} fill="#253047" />
+            <rect x={250} y={1282} width={18} height={168} fill="#182030" />
+            <rect x={812} y={1282} width={18} height={168} fill="#182030" />
+            {/* Glowing laptop/monitor on desk */}
+            <rect x={440} y={1145} width={200} height={115} rx={8} fill="#091322" stroke="#6CE5FF" strokeWidth={4} />
+            <line x1={460} y1={1175} x2={620} y2={1175} stroke="#E84D3D" strokeWidth={5} />
+            <line x1={460} y1={1200} x2={590} y2={1200} stroke="#6CE5FF" strokeWidth={4} />
+            <line x1={460} y1={1225} x2={610} y2={1225} stroke="#E84D3D" strokeWidth={4} />
+            <rect y={1450} width={STAGE.width} height={470} fill="#070A12" />
+          </>
+        );
     }
   };
 

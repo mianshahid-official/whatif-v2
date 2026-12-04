@@ -41,6 +41,9 @@ const ENVIRONMENTS: EnvironmentPreset[] = [
   'classroom',
   'boardroom',
   'living_room_dark',
+  'cafe_abandoned',
+  'home_table',
+  'office_desk',
 ];
 
 const PARTICLES: ParticleMode[] = ['none', 'stars', 'dust', 'bubbles', 'rain'];

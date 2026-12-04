@@ -15,6 +15,7 @@ export default defineConfig({
         render: resolve(__dirname, 'render.html'),
         topic_001: resolve(__dirname, 'topic_001.html'),
         topic_002: resolve(__dirname, 'topic_002.html'),
+        topic_003: resolve(__dirname, 'topic_003.html'),
       },
     },
   },

@@ -3,6 +3,7 @@ import wwiiSample from '../../episodes/01_wwii_1944_sample.json';
 import marsSample from '../../episodes/10_life_on_mars_sample.json';
 import topic001 from '../../episodes/topic_001_read_minds.json';
 import topic002 from '../../episodes/topic_002_sleep_optional.json';
+import topic003 from '../../episodes/topic_003_gravity_reversed.json';
 import type { EpisodeSpec, SceneSpec } from '../engine/types';
 import { ExportPanel } from './ExportPanel';
 import { PreviewPlayer } from './PreviewPlayer';
@@ -11,6 +12,7 @@ import { SceneList } from './SceneList';
 import { ScriptPanel } from './ScriptPanel';
 
 const SAMPLES: Record<string, EpisodeSpec> = {
+  topic_003_gravity_reversed: topic003 as EpisodeSpec,
   topic_002_sleep_optional: topic002 as EpisodeSpec,
   topic_001_read_minds: topic001 as EpisodeSpec,
   '01_wwii_1944_sample': wwiiSample as EpisodeSpec,
@@ -117,6 +119,7 @@ export const App: React.FC = () => {
               fontSize: 12,
             }}
           >
+            <option value="topic_003_gravity_reversed">Topic 003 — Gravity Reversed (77.0s)</option>
             <option value="topic_002_sleep_optional">Topic 002 — Sleep Optional (68.52s)</option>
             <option value="topic_001_read_minds">Topic 001 — Read Minds (77.42s)</option>
             <option value="01_wwii_1944_sample">01 — WWII 1944 (Sample)</option>

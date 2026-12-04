@@ -1,0 +1,54 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"episodeId","type":"string","label":"Episode ID","default":"topic_003_gravity_reversed"},
+    {"id":"duration","type":"number","label":"Override Duration (s)","default":0}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+    <title>Topic 003 — What If Gravity Reversed?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #060a15;
+      }
+      #root {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="root"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-duration="77"
+    ></div>
+    <audio
+      id="narration-vo"
+      src="./assets/audio/topic_003_speech.mp3"
+      data-start="0"
+      data-duration="74.8"
+      data-volume="1"
+    ></audio>
+    <script type="module" src="/src/render-entry.tsx"></script>
+  </body>
+</html>

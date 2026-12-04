@@ -63,3 +63,8 @@ Always read this file before debugging any build, Hyperframes, FFmpeg, or TypeSc
 - **Symptom / Error:** Characters looked colored all over (limbs same color as shirt), eyes had pupils in neutral/happy states, and `idle` shots looked static.
 - **Root Cause:** `StickCharacter.tsx` used outfit color for arms/legs, pupils for all expressions, and minimal 2px idle motion.
 - **Exact Fix & Rule:** Match Stickadox reference: black/dark-charcoal limbs & head (`#0D1017` / `#06080D`), colored outfit torso only (hoodie with back hood bump, A-line dress for female/partner presets), pure white dot eyes for neutral/happy, and continuous deterministic gesture/nod/camera push-in motion on every shot.
+
+### Entry 13 — 2026-12-04 (V5 Audit / Anatomical Joint Math Bug & 3/4 Profile)
+- **Symptom / Error:** Knees in `sit` bent backwards like flamingos, `point` pointed behind the back, `wave` twisted behind neck, elbows bent backwards in `walk`/`idle`, and eyes were centered like a front emoji instead of 3/4 side profile.
+- **Root Cause:** In `limbEnd(x, y, angleDeg, len)`, `0°` = straight down, `+90°` = FORWARD (`+x`), `-90°` = BACKWARD (`-x`), but `getPoseAngles` fed negative upper-leg (`-86°`) for `sit` and negative arm angles (`-82°`, `-60°`) for `point`/`wave`.
+- **Exact Fix & Rule:** Human elbows bend ONLY forward (`+`), human knees bend ONLY backward (`-`), sitting thighs go forward (`+84°`, shins `-86°`), `point` goes forward (`+86°`), `wave` goes forward-up (`+128°`, forearm `+24°`). Use 16px weighty limbs, 26×11px capsule shoes, shaped 46px hoodie/jacket torso, 3/4 side-profile eye/mouth offset, full-body rim light, 7px ECU rim arcs with pure white circular eyes on neutral/happy/sad/angry, and 0.25s `backOut` pop-ins.

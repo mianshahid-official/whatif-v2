@@ -7,6 +7,7 @@ import wwiiSample from '../episodes/01_wwii_1944_sample.json';
 import marsSample from '../episodes/10_life_on_mars_sample.json';
 import topic001 from '../episodes/topic_001_read_minds.json';
 import topic002 from '../episodes/topic_002_sleep_optional.json';
+import topic003 from '../episodes/topic_003_gravity_reversed.json';
 
 declare global {
   interface Window {
@@ -26,6 +27,7 @@ const EPISODES: Record<string, EpisodeSpec> = {
   '10_life_on_mars_sample': marsSample as EpisodeSpec,
   'topic_001_read_minds': topic001 as EpisodeSpec,
   'topic_002_sleep_optional': topic002 as EpisodeSpec,
+  'topic_003_gravity_reversed': topic003 as EpisodeSpec,
 };
 
 function resolveEpisode(): EpisodeSpec {

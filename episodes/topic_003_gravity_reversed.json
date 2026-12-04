@@ -1,0 +1,930 @@
+{
+  "meta": {
+    "id": "topic_003_gravity_reversed",
+    "title": "What If Gravity Reversed For 10 Seconds?",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration": 77
+  },
+  "audio": {
+    "voiceoverPath": "assets/audio/topic_003_speech.mp3",
+    "musicVolume": 0.15,
+    "sfxEvents": [
+      {
+        "time": 1.86,
+        "preset": "boom"
+      },
+      {
+        "time": 14.8,
+        "preset": "boom"
+      },
+      {
+        "time": 24.4,
+        "preset": "boom"
+      },
+      {
+        "time": 45.5,
+        "preset": "alert"
+      },
+      {
+        "time": 54.5,
+        "preset": "boom"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "01_hook_gravity_flips",
+      "start": 0,
+      "end": 1.86,
+      "template": "TitleHook",
+      "environment": "city_night",
+      "particleMode": "none",
+      "timeBadge": "10 SECONDS",
+      "calloutText": {
+        "text": "WHAT IF GRAVITY FLIPPED UPSIDE DOWN?",
+        "color": "#FFBA6B",
+        "y": 420
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1240,
+          "scale": 1.15,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "02_earth_flips",
+      "start": 1.86,
+      "end": 3.74,
+      "template": "WideEstablishing",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "hudConfig": {
+        "vehicle": "earth_telepathy"
+      },
+      "calloutText": {
+        "text": "GRAVITY FLIPS",
+        "color": "#E84D3D",
+        "y": 310
+      }
+    },
+    {
+      "id": "03_falling_skyward",
+      "start": 3.74,
+      "end": 6.98,
+      "template": "SideStage",
+      "environment": "city_night",
+      "particleMode": "dust",
+      "calloutText": {
+        "text": "FALLING TOWARD THE SKY",
+        "color": "#6CE5FF",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 380,
+          "y": 1260,
+          "scale": 1,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        },
+        {
+          "id": "passerby",
+          "preset": "woman_yellow",
+          "x": 720,
+          "y": 1240,
+          "scale": 0.95,
+          "facing": "left",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#FFBA85",
+          "rimSide": "left"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "you",
+          "prop": "y",
+          "from": 1260,
+          "to": 820,
+          "startOffset": 0,
+          "endOffset": 3.24,
+          "ease": "easeIn"
+        },
+        {
+          "targetId": "passerby",
+          "prop": "y",
+          "from": 1240,
+          "to": 760,
+          "startOffset": 0,
+          "endOffset": 3.24,
+          "ease": "easeIn"
+        }
+      ]
+    },
+    {
+      "id": "04_coffee_geyser",
+      "start": 6.98,
+      "end": 10.56,
+      "template": "SideStage",
+      "environment": "office_desk",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "COFFEE ERUPTS UPWARD",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 340,
+          "y": 1240,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "sit",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "camera",
+          "prop": "scale",
+          "from": 0.96,
+          "to": 1.06,
+          "startOffset": 0,
+          "endOffset": 3.58
+        }
+      ]
+    },
+    {
+      "id": "05_splashing_ceiling",
+      "start": 10.56,
+      "end": 12.4,
+      "template": "SideStage",
+      "environment": "office_desk",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "OFFICE CEILING SPLASH",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.1,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "camera",
+          "prop": "y",
+          "from": 20,
+          "to": -40,
+          "startOffset": 0,
+          "endOffset": 1.84
+        }
+      ]
+    },
+    {
+      "id": "06_desk_slams_overhead",
+      "start": 12.4,
+      "end": 16.44,
+      "template": "SideStage",
+      "environment": "office_desk",
+      "particleMode": "none",
+      "shakeAt": [
+        2.4
+      ],
+      "calloutText": {
+        "text": "DESK SLAMS OVERHEAD",
+        "color": "#E84D3D",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1200,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "squiggle",
+          "rimColor": "#E84D3D",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "07_grab_armrests_ecu",
+      "start": 16.44,
+      "end": 18.88,
+      "template": "EcuReaction",
+      "environment": "office_desk",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "GRAB THE ARMRESTS",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#E84D3D",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "08_tumble_upward",
+      "start": 18.88,
+      "end": 21.36,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "TUMBLING UPWARD",
+        "color": "#6CE5FF",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1220,
+          "scale": 1,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "you",
+          "prop": "y",
+          "from": 1220,
+          "to": 740,
+          "startOffset": 0,
+          "endOffset": 2.48,
+          "ease": "easeInOut"
+        }
+      ]
+    },
+    {
+      "id": "09_flying_coworkers",
+      "start": 21.36,
+      "end": 24.1,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "TERRIFIED COWORKERS",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 300,
+          "y": 900,
+          "scale": 0.95,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        },
+        {
+          "id": "coworker",
+          "preset": "office_coworker",
+          "x": 560,
+          "y": 820,
+          "scale": 0.95,
+          "facing": "left",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "squiggle",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        },
+        {
+          "id": "boss",
+          "preset": "executive_suit",
+          "x": 800,
+          "y": 940,
+          "scale": 0.95,
+          "facing": "left",
+          "pose": "panic",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "10_hit_ceiling_ecu",
+      "start": 24.1,
+      "end": 26.94,
+      "template": "EcuReaction",
+      "environment": "boardroom",
+      "particleMode": "none",
+      "shakeAt": [
+        0.3
+      ],
+      "ripplesAt": [
+        0.3
+      ],
+      "calloutText": {
+        "text": "HIT THE CEILING HARD",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#E84D3D",
+          "rimSide": "right",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "11_free_fall_sky",
+      "start": 26.94,
+      "end": 31.18,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "hudConfig": {
+        "type": "TargetReticle",
+        "header": "10-SECOND FREE FALL",
+        "targetLabel": "TOWARD THE SKY"
+      }
+    },
+    {
+      "id": "12_earth_accelerates",
+      "start": 31.18,
+      "end": 34,
+      "template": "WideEstablishing",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "hudConfig": {
+        "vehicle": "earth_telepathy"
+      },
+      "calloutText": {
+        "text": "EARTH ACCELERATES AWAY",
+        "color": "#6CE5FF",
+        "y": 310
+      }
+    },
+    {
+      "id": "13_9_8_ms2",
+      "start": 34,
+      "end": 37.2,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "hudConfig": {
+        "type": "StatBar",
+        "header": "REVERSE ACCELERATION",
+        "label": "UPWARD G-FORCE",
+        "fromPct": 0,
+        "toPct": 100,
+        "barColor": "#6CE5FF",
+        "readout": "9.8 m/s²"
+      }
+    },
+    {
+      "id": "14_cars_rip_upward",
+      "start": 37.2,
+      "end": 40.12,
+      "template": "WideEstablishing",
+      "environment": "city_night",
+      "particleMode": "dust",
+      "hudConfig": {
+        "vehicle": "city_chaos"
+      },
+      "calloutText": {
+        "text": "CARS RIP UPWARD",
+        "color": "#E84D3D",
+        "y": 340
+      }
+    },
+    {
+      "id": "15_power_lines",
+      "start": 40.12,
+      "end": 41.98,
+      "template": "SideStage",
+      "environment": "city_night",
+      "particleMode": "dust",
+      "shakeAt": [
+        0.4
+      ],
+      "calloutText": {
+        "text": "SMASHING POWER LINES",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1120,
+          "scale": 1,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#FFBA6B",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "16_vertical_pinball",
+      "start": 41.98,
+      "end": 45.5,
+      "template": "SideStage",
+      "environment": "city_night",
+      "particleMode": "dust",
+      "calloutText": {
+        "text": "VERTICAL PINBALL",
+        "color": "#E84D3D",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "p1",
+          "preset": "protagonist_orange",
+          "x": 300,
+          "y": 920,
+          "scale": 0.85,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        },
+        {
+          "id": "p2",
+          "preset": "student_casual",
+          "x": 540,
+          "y": 780,
+          "scale": 0.85,
+          "facing": "left",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        },
+        {
+          "id": "p3",
+          "preset": "office_coworker",
+          "x": 780,
+          "y": 1020,
+          "scale": 0.85,
+          "facing": "left",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "p1",
+          "prop": "y",
+          "from": 1100,
+          "to": 720,
+          "startOffset": 0,
+          "endOffset": 3.52
+        },
+        {
+          "targetId": "p2",
+          "prop": "y",
+          "from": 760,
+          "to": 1080,
+          "startOffset": 0,
+          "endOffset": 3.52
+        }
+      ]
+    },
+    {
+      "id": "17_anchor_snaps_back",
+      "start": 45.5,
+      "end": 47.68,
+      "template": "EcuReaction",
+      "environment": "city_night",
+      "particleMode": "none",
+      "ripplesAt": [
+        0.2
+      ],
+      "calloutText": {
+        "text": "ANCHOR SNAPS BACK",
+        "color": "#6CE5FF",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "shocked",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "18_gravity_restored",
+      "start": 47.68,
+      "end": 50.22,
+      "template": "BlueprintHud",
+      "environment": "blueprint_grid",
+      "particleMode": "none",
+      "hudConfig": {
+        "type": "StatBar",
+        "header": "GRAVITY RESTORED",
+        "label": "DOWNWARD PULL",
+        "fromPct": 0,
+        "toPct": 100,
+        "barColor": "#FFBA6B",
+        "readout": "1.0 G"
+      }
+    },
+    {
+      "id": "19_you_plummet",
+      "start": 50.22,
+      "end": 52.88,
+      "template": "SideStage",
+      "environment": "office_desk",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "YOU PLUMMET",
+        "color": "#E84D3D",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 620,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#E84D3D",
+          "rimSide": "right"
+        }
+      ],
+      "tracks": [
+        {
+          "targetId": "you",
+          "prop": "y",
+          "from": 620,
+          "to": 1240,
+          "startOffset": 0,
+          "endOffset": 2.66,
+          "ease": "easeIn"
+        }
+      ]
+    },
+    {
+      "id": "20_second_wave_impact",
+      "start": 52.88,
+      "end": 57.62,
+      "template": "SideStage",
+      "environment": "boardroom",
+      "particleMode": "dust",
+      "shakeAt": [
+        1.4,
+        3
+      ],
+      "calloutText": {
+        "text": "SECOND WAVE OF IMPACT",
+        "color": "#E84D3D",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 340,
+          "y": 1220,
+          "scale": 1,
+          "facing": "right",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "squiggle",
+          "rimColor": "#E84D3D",
+          "rimSide": "left"
+        },
+        {
+          "id": "coworker",
+          "preset": "office_coworker",
+          "x": 720,
+          "y": 1220,
+          "scale": 1,
+          "facing": "left",
+          "pose": "panic",
+          "expression": "terrified",
+          "mouthMode": "o_gasp",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "21_alarms_blare",
+      "start": 57.62,
+      "end": 61.24,
+      "template": "EcuReaction",
+      "environment": "boardroom",
+      "particleMode": "dust",
+      "shakeAt": [
+        0.4
+      ],
+      "calloutText": {
+        "text": "ALARMS BLARE",
+        "color": "#E84D3D",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "terrified",
+          "mouthMode": "squiggle",
+          "rimColor": "#E84D3D",
+          "rimSide": "left",
+          "sweat": true
+        }
+      ]
+    },
+    {
+      "id": "22_gasping_on_floor",
+      "start": 61.24,
+      "end": 64.38,
+      "template": "SideStage",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "GASPING ON THE FLOOR",
+        "color": "#9EC5E8",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1260,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "crawl",
+          "expression": "sad",
+          "mouthMode": "o_gasp",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "23_paralyzing_realization",
+      "start": 64.38,
+      "end": 67.26,
+      "template": "SideStage",
+      "environment": "living_room_dark",
+      "particleMode": "none",
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1220,
+          "scale": 1.05,
+          "facing": "right",
+          "pose": "sit",
+          "expression": "sad",
+          "mouthMode": "frown",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right",
+          "headTilt": 24,
+          "tears": true
+        }
+      ]
+    },
+    {
+      "id": "24_planet_indifferent",
+      "start": 67.26,
+      "end": 69.7,
+      "template": "WideEstablishing",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "hudConfig": {
+        "vehicle": "earth_telepathy"
+      },
+      "calloutText": {
+        "text": "COMPLETELY INDIFFERENT",
+        "color": "#9EC5E8",
+        "y": 310
+      }
+    },
+    {
+      "id": "25_ruined_room",
+      "start": 69.7,
+      "end": 71.5,
+      "template": "SideStage",
+      "environment": "office_desk",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "RUINED ROOM",
+        "color": "#FFBA6B",
+        "y": 300
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 340,
+          "y": 1240,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "sad",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        },
+        {
+          "id": "coworker",
+          "preset": "office_coworker",
+          "x": 740,
+          "y": 1240,
+          "scale": 1,
+          "facing": "left",
+          "pose": "idle",
+          "expression": "sad",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "26_change_its_mind",
+      "start": 71.5,
+      "end": 73.72,
+      "template": "EcuReaction",
+      "environment": "office_desk",
+      "particleMode": "none",
+      "calloutText": {
+        "text": "WILL IT FLIP AGAIN?",
+        "color": "#FFBA6B",
+        "y": 240
+      },
+      "characters": [
+        {
+          "id": "you",
+          "preset": "protagonist_orange",
+          "x": 540,
+          "y": 1040,
+          "scale": 1,
+          "facing": "right",
+          "pose": "idle",
+          "expression": "sad",
+          "mouthMode": "frown",
+          "rimColor": "#6CE5FF",
+          "rimSide": "right"
+        }
+      ]
+    },
+    {
+      "id": "27_outro_choose",
+      "start": 73.72,
+      "end": 77,
+      "template": "OutroCard",
+      "environment": "space_stars",
+      "particleMode": "stars",
+      "calloutText": {
+        "text": "What would YOU choose?",
+        "color": "#FFFFFF",
+        "y": 320
+      },
+      "characters": [
+        {
+          "id": "c1",
+          "preset": "protagonist_orange",
+          "x": 340,
+          "y": 1580,
+          "scale": 0.9,
+          "facing": "right",
+          "pose": "wave",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#FFBA85",
+          "rimSide": "right"
+        },
+        {
+          "id": "c2",
+          "preset": "woman_yellow",
+          "x": 540,
+          "y": 1580,
+          "scale": 0.9,
+          "facing": "left",
+          "pose": "wave",
+          "expression": "neutral",
+          "mouthMode": "closed",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        },
+        {
+          "id": "c3",
+          "preset": "office_coworker",
+          "x": 740,
+          "y": 1580,
+          "scale": 0.9,
+          "facing": "left",
+          "pose": "wave",
+          "expression": "happy",
+          "mouthMode": "smile",
+          "rimColor": "#6CE5FF",
+          "rimSide": "left"
+        }
+      ]
+    }
+  ]
+}

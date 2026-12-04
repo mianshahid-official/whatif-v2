@@ -97,7 +97,10 @@ export type EnvironmentPreset =
   | 'elevator'
   | 'classroom'
   | 'boardroom'
-  | 'living_room_dark';
+  | 'living_room_dark'
+  | 'cafe_abandoned'
+  | 'home_table'
+  | 'office_desk';
 
 export type ParticleMode = 'none' | 'stars' | 'dust' | 'bubbles' | 'rain';
 
